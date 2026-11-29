@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.35.0 – 2026-11-29
+
+- Warzone-alternatieven toegevoegd voor alle 105 Special- en 105 Completionist-camo’s van 35 wapens, op basis van [CODMunity](https://codmunity.gg/camo-tracker/wz-mw4).
+- Zelfde camo-ID’s en voortgang; Warzone zichtbaar in detailregels en tabeltooltip. Compacte overzichten houden MP als eerste opdracht.
+- Dekkingsregressietest toegevoegd. W7 blijft open voor onafhankelijke verificatie en bronconflicten.
+
 ## 1.34.5 – 2026-11-29
 
 - PM-40 Anvil: Night Snow (MP/DMZ), Recursive (MP), Urban Standard (MP) gecorrigeerd volgens [CODMunity](https://codmunity.gg/camo-tracker/mw4) en [Squad Up HQ](https://squadup-hq.com/camos.html).

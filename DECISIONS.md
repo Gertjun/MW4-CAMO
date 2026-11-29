@@ -57,3 +57,7 @@ Besluiten die een volgende sessie moet kennen. Oude besluiten pas je niet aan; e
 ### D15 – Mastery-volgorde per modus (29 nov 2026)
 - **Besluit:** na de gedeelde Harmonic Break-drempel moet elke Mastery-reeks in volgorde worden voltooid; dit vult D12 aan. Reeds opgeslagen vinkjes blijven behouden en uitvinkbaar. Geen schemawijziging.
 - **Bron:** [Activision](https://www.callofduty.com/en/blog/2026/10/call-of-duty-modern-warfare-4-ready-for-launch-progression-prestige).
+
+### D16 – Warzone als alternatief bij bestaande camo (29 nov 2026)
+- **Besluit:** D1 geldt ook voor Warzone. Eén vinkje per wapencamo; `wz` bevat de alternatieve opdracht. Accountbrede Mastery blijft per modus.
+- **Waarom:** gedeelde vrijspeelvoortgang; geen migratie of dubbele registratie.

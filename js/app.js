@@ -318,7 +318,8 @@ function camoItem({ inputId, camo, isDone, locked, onChange }) {
         camo.level ? h('span', { class: 'camo-level' }, ` · vanaf level ${camo.level}`) : null,
         locked ? h('span', { class: 'lock', 'aria-label': 'vergrendeld', role: 'img' }, ' 🔒') : null),
       h('span', { class: 'camo-task' }, camo.mp ? (camo.dmz ? `MP: ${camo.mp}` : camo.mp) : (camo.dmz ? 'MP: nog onbekend' : 'Opdracht nog onbekend')),
-      camo.dmz ? h('span', { class: 'camo-task muted' }, `DMZ: ${camo.dmz}`) : null));
+      camo.dmz ? h('span', { class: 'camo-task muted' }, `DMZ: ${camo.dmz}`) : null,
+      camo.wz ? h('span', { class: 'camo-task muted' }, `Warzone: ${camo.wz}`) : null));
 }
 
 function camoRow(ctx, done, weapon, camo) {
@@ -751,7 +752,7 @@ const LIST_COLUMNS = GROUPS.flatMap((g) => ALL_CAMOS.get(WEAPONS[0].id)
 
 function camoTitle(camo, weapon) {
   const task = camo.mp ? (camo.dmz ? `MP: ${camo.mp} · DMZ: ${camo.dmz}` : camo.mp) : (camo.dmz ? `DMZ: ${camo.dmz}` : 'Opdracht nog onbekend');
-  return `${camo.name} (${weapon.name})${camo.level ? ` · vanaf level ${camo.level}` : ''} — ${task}`;
+  return `${camo.name} (${weapon.name})${camo.level ? ` · vanaf level ${camo.level}` : ''} — ${task}${camo.wz ? ` · Warzone: ${camo.wz}` : ''}`;
 }
 
 function listCell(ctx, done, weapon, camo, groupStart) {
