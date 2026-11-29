@@ -18,3 +18,7 @@ CSV [MW4 Camo Tracker](https://mw4camotracker.com/data/mw4-camo-requirements/) (
 - Kastov Samnim 23/24 en 3/4 kills, Yellow 68/71; Green Tiger 38/39; Mosin Fractal Snow 47 en Sticker Shock 69 slechts één expliciete bron voor beide gates; .50 GS levels 13/18, 25/34, 37/50. Niet automatisch overschrijven.
 - Kitty Kaos MP, Sunburn DMZ, Spidersilk, Optical Reverb, Chained en overige bronconflicten in-game verifiëren. [NeuralBoost](https://neuralboost.gg/blog/guides/mw4/camos) meldt conflicten.
 - Season 1, Warzone per wapen, overige mastery en volledige dekking blijven W7. De 26 handmatige beoordelingen zijn deels vertaalverschillen.
+
+## Warzone-extractie (29 november 2026)
+
+[CODMunity](https://codmunity.gg/camo-tracker/wz-mw4), auditcommit `fb65630`, [run 46297903064](https://github.com/Gertjun/MW4-CAMO/actions/runs/46297903064): 210/210 huidige velden opgehaald; geen ontbrekende velden. 218 bronrecords inclusief extra wapens; JAK 12 en ZLR Talonhawk nog niet toegevoegd. Mar-9 is een spellingvariant van MAR-9. MetaRadar gaf HTTP 403. [MW4.GG](https://mw4.gg/camo-tracker/) bevestigt de algemene Gold-regel en gedeelde voortgang, niet alle individuele waarden. Vertaalde opdrachten opgenomen in 1.35.0; geen onafhankelijke volledige verificatie. Geen automatische productie-updates.

@@ -256,6 +256,290 @@ export const LAUNCH_COUNT = LAUNCH.length;
 export const LAUNCH_IN_CLASS = Object.fromEntries(
   CLASSES.map((c) => [c.id, LAUNCH.filter((w) => w.cls === c.id).length]));
 
+// Warzone-alternatieven per bestaand camo-ID; momentopname CODMunity 29-11-2026.
+const WARZONE_TASKS = {
+  "han-86": {
+    "sp1": "10 kills met wapensteun",
+    "sp2": "25 kills met een demper",
+    "sp3": "3 kills zonder te sterven, 8 keer",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "25 headshots",
+    "harmonic": "2 kills binnen 10 seconden, 15 keer"
+  },
+  "m4": {
+    "sp1": "10 point-blank-kills",
+    "sp2": "10 kills met wapensteun",
+    "sp3": "15 kills van achteren",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "25 headshots",
+    "harmonic": "2 kills binnen 10 seconden, 15 keer"
+  },
+  "hyeon-burst": {
+    "sp1": "2 kills zonder herladen, 5 keer",
+    "sp2": "10 longshot-kills",
+    "sp3": "45 kills met een demper",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "25 headshots",
+    "harmonic": "2 kills binnen 10 seconden, 15 keer"
+  },
+  "patriot-xmr": {
+    "sp1": "10 hipfire-kills",
+    "sp2": "25 kills met een demper",
+    "sp3": "15 longshot-kills",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "25 headshots",
+    "harmonic": "2 kills binnen 10 seconden, 15 keer"
+  },
+  "kastov-762": {
+    "sp1": "3 kills zonder te sterven, 5 keer",
+    "sp2": "10 longshot-kills",
+    "sp3": "15 hipfire-kills",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "25 headshots",
+    "harmonic": "2 kills binnen 10 seconden, 15 keer"
+  },
+  "oden": {
+    "sp1": "15 kills met de Miri 40MM-granaatwerper",
+    "sp2": "2 kills zonder herladen, 5 keer",
+    "sp3": "45 kills met ADS",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "25 headshots",
+    "harmonic": "2 kills binnen 10 seconden, 15 keer"
+  },
+  "axion": {
+    "sp1": "10 longshot-kills",
+    "sp2": "10 kills met de Miri 40MM-granaatwerper",
+    "sp3": "2 kills zonder herladen, 15 keer",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "25 headshots",
+    "harmonic": "2 kills binnen 10 seconden, 15 keer"
+  },
+  "cronen-squall": {
+    "sp1": "10 point-blank-kills",
+    "sp2": "10 kills met wapensteun",
+    "sp3": "3 kills zonder te sterven, 10 keer",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "25 headshots",
+    "harmonic": "2 kills binnen 10 seconden, 15 keer"
+  },
+  "cronen-osprey": {
+    "sp1": "10 hipfire-kills",
+    "sp2": "30 kills met ADS",
+    "sp3": "2 kills zonder herladen, 20 keer",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "25 headshots",
+    "harmonic": "2 kills binnen 10 seconden, 15 keer"
+  },
+  "iso-nightshade": {
+    "sp1": "25 kills met ADS",
+    "sp2": "2 kills binnen 10 seconden, 5 keer",
+    "sp3": "10 longshot-kills",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "15 kills van achteren",
+    "harmonic": "25 hipfire-kills"
+  },
+  "vel-46": {
+    "sp1": "25 kills met ADS",
+    "sp2": "10 kills liggend",
+    "sp3": "10 headshots",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "15 kills van achteren",
+    "harmonic": "25 hipfire-kills"
+  },
+  "wz-55-striga": {
+    "sp1": "25 kills met een demper",
+    "sp2": "10 kills tijdens het springen",
+    "sp3": "20 point-blank-kills",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "15 kills van achteren",
+    "harmonic": "25 hipfire-kills"
+  },
+  "ppsh-41": {
+    "sp1": "2 kills binnen 10 seconden, 5 keer",
+    "sp2": "10 longshot-kills",
+    "sp3": "45 kills met ADS",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "15 kills van achteren",
+    "harmonic": "25 hipfire-kills"
+  },
+  "x-58-nyx": {
+    "sp1": "10 kills in beweging",
+    "sp2": "10 longshot-kills",
+    "sp3": "20 headshots",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "15 kills van achteren",
+    "harmonic": "25 hipfire-kills"
+  },
+  "csg-35": {
+    "sp1": "3 kills zonder te sterven, 5 keer",
+    "sp2": "30 kills met een demper",
+    "sp3": "20 kills in beweging",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "15 kills van achteren",
+    "harmonic": "25 hipfire-kills"
+  },
+  "rezi-12": {
+    "sp1": "10 point-blank-kills",
+    "sp2": "5 longshot-kills",
+    "sp3": "20 kills tijdens het springen",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "25 hipfire-kills",
+    "harmonic": "2 kills zonder herladen, 15 keer"
+  },
+  "warlord": {
+    "sp1": "10 kills in beweging",
+    "sp2": "2 kills binnen 10 seconden, 5 keer",
+    "sp3": "25 kills liggend",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "25 hipfire-kills",
+    "harmonic": "2 kills zonder herladen, 15 keer"
+  },
+  "finn-lmg": {
+    "sp1": "10 point-blank-kills",
+    "sp2": "2 kills zonder herladen, 5 keer",
+    "sp3": "15 longshot-kills",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "3 kills zonder te sterven, 10 keer",
+    "harmonic": "2 kills zonder de trekker los te laten, 15 keer"
+  },
+  "type-73": {
+    "sp1": "10 kills met wapensteun",
+    "sp2": "2 kills binnen 10 seconden, 5 keer",
+    "sp3": "20 headshots",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "3 kills zonder te sterven, 10 keer",
+    "harmonic": "2 kills zonder de trekker los te laten, 15 keer"
+  },
+  "apoc-338": {
+    "sp1": "10 hipfire-kills",
+    "sp2": "10 longshot-kills",
+    "sp3": "45 kills liggend",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "3 kills zonder te sterven, 10 keer",
+    "harmonic": "2 kills zonder de trekker los te laten, 15 keer"
+  },
+  "mar-9": {
+    "sp1": "10 kills met wapensteun",
+    "sp2": "15 kills gehurkt",
+    "sp3": "15 longshot-kills",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "35 kills liggend",
+    "harmonic": "45 kills zonder schade op te lopen"
+  },
+  "oris-8-6": {
+    "sp1": "5 quickscope-kills",
+    "sp2": "2 kills binnen 10 seconden, 10 keer",
+    "sp3": "3 kills zonder te sterven, 10 keer",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "35 kills liggend",
+    "harmonic": "45 kills zonder schade op te lopen"
+  },
+  "mosin-nagant": {
+    "sp1": "15 headshots",
+    "sp2": "2 kills zonder herladen, 5 keer",
+    "sp3": "45 kills met Focus",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "35 kills liggend",
+    "harmonic": "45 kills zonder schade op te lopen"
+  },
+  "kg-7-vulcan": {
+    "sp1": "5 hipfire-kills",
+    "sp2": "10 headshots",
+    "sp3": "2 kills zonder schade op te lopen, 10 keer",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "35 kills liggend",
+    "harmonic": "35 one-shot-kills"
+  },
+  "astaroth-57": {
+    "sp1": "3 kills zonder te sterven, 5 keer",
+    "sp2": "10 kills met wapensteun",
+    "sp3": "2 kills binnen 5 seconden, 10 keer",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "35 kills liggend",
+    "harmonic": "35 one-shot-kills"
+  },
+  "signal-50": {
+    "sp1": "2 kills binnen 5 seconden, 5 keer",
+    "sp2": "10 quickscope-kills",
+    "sp3": "20 longshot-kills",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "35 kills liggend",
+    "harmonic": "35 one-shot-kills"
+  },
+  "sang-9mm": {
+    "sp1": "15 kills met ADS",
+    "sp2": "3 kills zonder te sterven, 3 keer",
+    "sp3": "25 kills met Akimbo",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "10 kills van achteren",
+    "harmonic": "20 hipfire-kills"
+  },
+  "krait-p68": {
+    "sp1": "10 kills tijdens het glijden",
+    "sp2": "10 point-blank-kills",
+    "sp3": "25 kills met een demper",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "10 kills van achteren",
+    "harmonic": "20 hipfire-kills"
+  },
+  "50-gs": {
+    "sp1": "10 headshots",
+    "sp2": "2 kills binnen 10 seconden, 5 keer",
+    "sp3": "15 point-blank-kills",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "10 kills van achteren",
+    "harmonic": "20 hipfire-kills"
+  },
+  "mojave-357": {
+    "sp1": "10 kills zonder schade op te lopen",
+    "sp2": "2 kills zonder herladen, 5 keer",
+    "sp3": "15 point-blank-kills",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "10 kills van achteren",
+    "harmonic": "20 hipfire-kills"
+  },
+  "pila": {
+    "sp1": "5 kills met een voltreffer",
+    "sp2": "2 kills binnen 10 seconden, 3 keer",
+    "sp3": "15 killstreaks of voertuigen vernietigen",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "2 kills zonder schade op te lopen, 8 keer",
+    "harmonic": "10 kills in één wedstrijd, 5 keer"
+  },
+  "rpg-8": {
+    "sp1": "5 kills liggend",
+    "sp2": "5 longshot-kills",
+    "sp3": "15 killstreaks of voertuigen vernietigen",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "2 kills zonder schade op te lopen, 8 keer",
+    "harmonic": "10 kills in één wedstrijd, 5 keer"
+  },
+  "jokr": {
+    "sp1": "2 kills binnen 10 seconden, 3 keer",
+    "sp2": "5 longshot-kills",
+    "sp3": "15 killstreaks of voertuigen vernietigen",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "2 kills zonder schade op te lopen, 8 keer",
+    "harmonic": "10 kills in één wedstrijd, 5 keer"
+  },
+  "pm-40-anvil": {
+    "sp1": "10 kills met een voltreffer",
+    "sp2": "2 kills zonder herladen, 3 keer",
+    "sp3": "20 kills in beweging",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "2 kills zonder schade op te lopen, 8 keer",
+    "harmonic": "10 kills in één wedstrijd, 5 keer"
+  },
+  "fss-carbon-edge-1095": {
+    "sp1": "15 kills tijdens het springen",
+    "sp2": "15 kills met de Heavy Melee Finisher",
+    "sp3": "2 kills binnen 5 seconden, 15 keer",
+    "gold": "8 kills in één wedstrijd",
+    "platinum": "3 kills zonder te sterven, 10 keer",
+    "harmonic": "15 kills van achteren"
+  }
+};
+
 // ---------- Afgeleide lijsten ----------
 
 /** Alle camo's van een wapen, in vaste volgorde (14 stuks). */
@@ -277,7 +561,7 @@ export function camosOf(weapon) {
   list.push({ id: 'gold', group: 'mastery', name: 'Gold', ...GOLD_TASK, ...(weapon.cls === 'launcher' ? { dmz: '50 kills in één DMZ-potje' } : {}), ...ov.gold });
   list.push({ id: 'platinum', group: 'mastery', name: 'Platinum', ...cm.platinum, ...ov.platinum });
   list.push({ id: 'harmonic', group: 'mastery', name: 'Harmonic Break', ...cm.harmonic, ...ov.harmonic });
-  return list;
+  return list.map(c => ({ ...c, wz: WARZONE_TASKS[weapon.id]?.[c.id] ?? null }));
 }
 
 export const CAMOS_PER_WEAPON = 14;

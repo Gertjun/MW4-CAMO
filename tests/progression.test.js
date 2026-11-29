@@ -243,3 +243,21 @@ test('eenmalige audit: Anvil-opdrachten en Thunderhead-level', () => {
   }
   assert.equal(camosOf(weaponById('finn-lmg')).find(c=>c.id==='sp3').level,59);
 });
+
+
+test('Warzone: 210 alternatieven delen bestaande camo-ID’s', () => {
+  const ids = ['sp1','sp2','sp3','gold','platinum','harmonic'];
+  let count = 0;
+  for (const w of WEAPONS) {
+    const camos = camosOf(w);
+    assert.equal(camos.length,14);
+    assert.equal(new Set(camos.map(c=>c.id)).size,14);
+    for (const c of camos) {
+      if (ids.includes(c.id)) { assert.ok(c.wz?.trim(),w.id+':'+c.id); count++; }
+      else assert.equal(c.wz,null);
+    }
+  }
+  assert.equal(count,210);
+  assert.equal(camosOf(weaponById('pm-40-anvil')).find(c=>c.id==='sp1').wz,'10 kills met een voltreffer');
+  assert.equal(camosOf(weaponById('m4')).find(c=>c.id==='gold').wz,'8 kills in één wedstrijd');
+});
