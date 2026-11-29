@@ -141,6 +141,13 @@ function masteryMissing(done) {
     : null;
 }
 
+/** Ontbrekende eerdere Mastery-camo's binnen dezelfde spelmodus. */
+function earlierMasteryMissing(done, camo) {
+  const sequence = MASTERY_CAMOS.filter(c => c.mode === camo.mode);
+  const index = sequence.findIndex(c => c.id === camo.id);
+  return index < 0 ? [] : sequence.slice(0, index).filter(c => !done.has(key(MASTERY_ID, c.id)));
+}
+
 const TIER_NAMES = { gold: 'Gold', platinum: 'Platinum', harmonic: 'Harmonic Break' };
 
 /**
@@ -150,6 +157,7 @@ const TIER_NAMES = { gold: 'Gold', platinum: 'Platinum', harmonic: 'Harmonic Bre
 export const progressionRules = {
   missingFor,
   masteryMissing,
+  earlierMasteryMissing,
   earlierOnWeapon,
   key,
 };
@@ -233,6 +241,12 @@ function onMasteryToggle(ctx, done, camo, checkbox) {
       showBlocked(`${camo.name} is nog niet vrij`,
         `Mastery-camo's komen vrij na Harmonic Break op ${LAUNCH_COUNT} wapens. ${shortText(missing, 'wapens')}`,
         missing.candidates.map((w) => w.name));
+      return;
+    }
+    const earlier = earlierMasteryMissing(done, camo);
+    if (earlier.length) {
+      checkbox.checked = false;
+      showBlocked(`${camo.name} is nog niet vrij`, 'Speel eerst de eerdere Mastery-camo’s in deze spelmodus vrij.', earlier.map(c => c.name));
       return;
     }
   }
@@ -401,7 +415,7 @@ function masteryCard(ctx, done) {
     h('ul', { class: 'camo-list' }, MASTERY_CAMOS.filter((c) => c.mode === m.id).map((c) => {
       const isDone = done.has(key(MASTERY_ID, c.id));
       return camoItem({
-        inputId: `c-${MASTERY_ID}-${c.id}`, camo: c, isDone, locked: !isDone && locked,
+        inputId: `c-${MASTERY_ID}-${c.id}`, camo: c, isDone, locked: !isDone && (locked || earlierMasteryMissing(done, c).length > 0),
         onChange: (cb) => onMasteryToggle(ctx, done, c, cb),
       });
     }))));

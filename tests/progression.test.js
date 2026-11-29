@@ -105,7 +105,7 @@ test('prestige-camo’s worden in vaste volgorde vrijgespeeld', () => {
   assert.deepEqual(earlierOnWeapon(weapon, PRESTIGE_CAMOS[3]), ['pres1', 'pres2', 'pres3']);
 });
 
-test('mastery-camo’s komen allemaal tegelijk vrij en zijn accountbreed', () => {
+test('mastery-camo’s delen de accountbrede Harmonic Break-drempel', () => {
   assert.equal(MASTERY_CAMOS.length, 9);
   const ids = doneWith(...WEAPONS.slice(0, 33).map((w) => key(w.id, 'harmonic')));
   assert.equal(masteryMissing(ids), null);
@@ -214,5 +214,22 @@ test('ronde 3: Spidersilk, Jungle Shadow en Gold-uitzondering launchers', () => 
     const gold = camosOf(w).find(c => c.id === 'gold');
     assert.equal(gold.mp, '15 kills in één potje');
     assert.equal(gold.dmz, w.cls === 'launcher' ? '50 kills in één DMZ-potje' : '100 kills in één DMZ-potje');
+  }
+});
+
+
+test('Mastery-volgorde is onafhankelijk per modus en vereist alle eerdere camo’s', () => {
+  const { earlierMasteryMissing } = progressionRules;
+  for (const mode of ['mp', 'dmz', 'wz']) {
+    const [first, second, third] = MASTERY_CAMOS.filter(c => c.mode === mode);
+    const unrelated = MASTERY_CAMOS.filter(c => c.mode !== mode).map(c => key('mastery', c.id));
+    const done = doneWith(...unrelated);
+    assert.deepEqual(earlierMasteryMissing(done, first), []);
+    assert.deepEqual(earlierMasteryMissing(done, second).map(c => c.id), [first.id]);
+    assert.deepEqual(earlierMasteryMissing(done, third).map(c => c.id), [first.id, second.id]);
+    done.add(key('mastery', second.id));
+    assert.deepEqual(earlierMasteryMissing(done, third).map(c => c.id), [first.id]);
+    done.add(key('mastery', first.id));
+    assert.deepEqual(earlierMasteryMissing(done, third), []);
   }
 });

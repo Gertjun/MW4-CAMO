@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.34.4 – 2026-11-29
+
+- Mastery-camo’s vereisen eerdere Mastery-camo’s binnen dezelfde spelmodus; bestaande vinkjes blijven behouden.
+- Pyroclast Terminus: maximaal wapenlevel binnen Weapon Prestige 1. Bron: [Activision](https://www.callofduty.com/en/blog/2026/10/call-of-duty-modern-warfare-4-ready-for-launch-progression-prestige).
+- Regressietest voor onafhankelijke Mastery-reeksen toegevoegd. W7 blijft open.
+
 ## 1.34.3 – 2026-11-29
 
 - Spidersilk (KG-7 Vulcan, DMZ): 75 headshots; Jungle Shadow (VEL 46, MP): 50 ADS-kills ([CODMunity](https://codmunity.gg/camo-tracker/mw4)).
