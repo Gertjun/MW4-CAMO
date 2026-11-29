@@ -179,3 +179,38 @@ for url in ('https://codmunity.gg/camo-tracker/wz-mw4','https://mw4.gg/camo-trac
         print('WZ STRUCTURE SCRIPT TYPES:',collections.Counter(re.findall(r'<script\b[^>]*\btype=["\x27]([^"\x27]+)["\x27]',html,re.I)))
     except Exception as exc:
         print('WZ STRUCTURE ERROR:',url,str(exc))
+
+
+# Extract only public challenge records, without executing embedded JavaScript.
+url='https://codmunity.gg/camo-tracker/wz-mw4'
+with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'MW4-CAMO one-time catalogue audit'}),timeout=45) as res:
+    raw=res.read(8_000_001)
+if len(raw)>8_000_000:raise ValueError('HTML too large')
+html=raw.decode('utf-8')
+records={}
+for m in re.finditer(r'\{CamoGrind:"mw4",[^{}]*\}',html):
+    fields=dict((k,json.loads(v)) for k,v in re.findall(r'([A-Za-z][A-Za-z0-9_]*):("(?:\\.|[^"\\])*")',m.group()))
+    if fields.get('SubCategory') not in ('Special Camos','Completionist'):continue
+    if not fields.get('WeaponName') or not fields.get('Name'):continue
+    key=(norm(fields['WeaponName']),norm(fields['Name']))
+    row={k:fields.get(k) for k in ('WeaponName','Name','Challenge','ChallengeDMZ','ChallengeWZ','SubCategory')}
+    if key in records and records[key]!=row:raise ValueError('Conflicting duplicate '+str(key))
+    records[key]=row
+print('WZ EXTRACT RECORDS:',len(records))
+missing=[]
+out=[]
+for w in catalog['weapons']:
+    for c in w['camos']:
+        if c['id'] not in ('sp1','sp2','sp3','gold','platinum','harmonic'):continue
+        row=records.get((norm(w['name']),norm(c['name'])))
+        if not row or blank(row.get('ChallengeWZ')):
+            missing.append((w['name'],c['id'],c['name']))
+            continue
+        out.append(dict(weapon=w['id'],slot=c['id'],**row))
+        print('WZ RECORD:',json.dumps(out[-1],ensure_ascii=False))
+print('WZ EXTRACT COVERAGE:',len(out),'missing:',json.dumps(missing,ensure_ascii=False))
+print('WZ EXTRA WEAPONS:',json.dumps(sorted(set(r['WeaponName'] for r in records.values())-set(w['name'] for w in catalog['weapons']))))
+report['warzone']=out
+report['warzone_missing']=missing
+with open('camo-audit-result.json','w') as f:json.dump(report,f,ensure_ascii=False,indent=2)
+if len(out)!=210 or missing:raise ValueError('Incomplete Warzone coverage')
