@@ -74,3 +74,68 @@ for row in report['rows']:
 for error in report['source_errors']:print('SOURCE ERROR:',error)
 with open('camo-audit-result.json','w') as f:json.dump(report,f,ensure_ascii=False,indent=2)
 if report['source_errors'] or not report['rows'] or not any(r['reference'] and r['status']!='no-reference' for r in report['rows']):raise SystemExit(1)
+
+
+# Independent secondary comparison of weapon levels and special names/levels.
+class VisibleText(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.parts=[]
+        self.hidden=0
+    def handle_starttag(self,tag,attrs):
+        if tag in ('script','style'): self.hidden+=1
+        if tag in ('h1','h2','h3','h4','p','li','div','section','br'): self.parts.append('\n')
+    def handle_endtag(self,tag):
+        if tag in ('script','style'): self.hidden=max(0,self.hidden-1)
+        if tag in ('h1','h2','h3','h4','p','li','div','section'): self.parts.append('\n')
+    def handle_data(self,data):
+        if not self.hidden:self.parts.append(data)
+def secondary():
+    url='https://squadup-hq.com/camos.html'
+    req=urllib.request.Request(url,headers={'User-Agent':'MW4-CAMO one-time catalogue audit'})
+    with urllib.request.urlopen(req,timeout=45) as res: raw=res.read(5_000_001)
+    if len(raw)>5_000_000:raise ValueError('HTML too large')
+    parser=VisibleText()
+    parser.feed(raw.decode('utf-8'))
+    body=' '.join(''.join(parser.parts).split())
+    pattern=r'([\w .\-]+?) camos \([^)]*max level \d+\)\s*Military Camos 1 to 8 unlock at weapon levels\s*([\d, ]+)\.\s*Special camos:\s*(.*?)\s*Then Gold'
+    blocks=list(re.finditer(pattern,body,re.I))
+    print('SECONDARY BLOCKS:',len(blocks))
+    out=[]
+    matched=set()
+    for w in catalog['weapons']:
+        candidates=[m for m in blocks if norm(m.group(1)).endswith(norm(w['name']))]
+        if len(candidates)!=1:
+            print('SECONDARY MISSING WEAPON:',w['name'],len(candidates))
+            continue
+        matched.add(w['id'])
+        m=candidates[0]
+        levels=[int(x) for x in re.findall(r'\d+',m.group(2))]
+        specials=re.findall(r'([^;:]+?)\s*\(Lv\s*(\d+)\):\s*(.*?)\s+in MP,\s*(.*?)\s+in DMZ(?:;|$)',m.group(3),re.I)
+        print('SECONDARY COVERAGE:',w['name'],len(levels),len(specials))
+        for i,c in enumerate(w['camos'][:8]):
+            if i>=len(levels):continue
+            local=signature(c['mp'])
+            out.append(dict(weapon=w['name'],slot=c['id'],field='military-level',local=local,reference=levels[i],status='match' if local==('level',levels[i]) else 'difference'))
+        for i,(name,level,mp,dmz) in enumerate(specials[:3]):
+            c=w['camos'][8+i]
+            for field,local,external in [('name',c['name'],name.strip()),('level',c.get('level'),int(level))]:
+                out.append(dict(weapon=w['name'],slot=c['id'],field=field,local=local,reference=external,status='match' if local==external else 'difference'))
+            for field,external in [('mp',mp),('dmz',dmz)]:
+                local=c.get(field)
+                a=signature(local or '')
+                b=signature(external)
+                status='candidate-match' if a and a==b else 'candidate-difference' if a and b else 'manual-review'
+                out.append(dict(weapon=w['name'],slot=c['id'],field=field,local=local,reference=external,status=status))
+    print('SECONDARY SUMMARY:',json.dumps(dict(collections.Counter(r['status'] for r in out))))
+    for row in out:
+        if row['status'] not in ('match','candidate-match'):print('SECONDARY:',json.dumps(row,ensure_ascii=False))
+    if len(matched)<30:raise ValueError('Insufficient secondary weapon coverage: '+str(len(matched)))
+    return out
+try:
+    report['secondary']=secondary()
+except Exception as exc:
+    report['source_errors'].append(str(exc))
+    print('SECONDARY ERROR:',str(exc))
+with open('camo-audit-result.json','w') as f:json.dump(report,f,ensure_ascii=False,indent=2)
+if report['source_errors']:raise SystemExit(1)
