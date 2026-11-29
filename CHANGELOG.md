@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.34.3 – 2026-11-29
+
+- Spidersilk (KG-7 Vulcan, DMZ): 75 headshots; Jungle Shadow (VEL 46, MP): 50 ADS-kills ([CODMunity](https://codmunity.gg/camo-tracker/mw4)).
+- Gold voor alle vier launchers in DMZ: 50 kills in één potje in plaats van 100 ([UPBLAZED](https://upblazed.com/guides/how-to-get-launcher-camos-mw4), [TimeSaver](https://timesaver.gg/blog/mw4-launcher-camos-challenges)).
+- Regressietest toegevoegd. Bestaande ID's en gebruikersgegevens behouden; W7 blijft open.
+
 ## 1.34.2 – 2026-11-29
 
 - Zes MP-opdrachten gecorrigeerd voor Mojave .357, RPG-8 en JOKR ([NeuralBoost](https://neuralboost.gg/blog/guides/mw4/camos), [CODMunity](https://codmunity.gg/camo-tracker/mw4)).

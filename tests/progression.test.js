@@ -205,3 +205,14 @@ test('camo-audit ronde 2 behoudt slots en corrigeert opdrachten', () => {
     if (dmz !== null) assert.equal(camo.dmz, dmz);
   }
 });
+
+
+test('ronde 3: Spidersilk, Jungle Shadow en Gold-uitzondering launchers', () => {
+  assert.equal(camosOf(weaponById('kg-7-vulcan')).find(c => c.id === 'sp2').dmz, '75 headshots');
+  assert.equal(camosOf(weaponById('vel-46')).find(c => c.id === 'sp1').mp, '50 ADS-kills');
+  for (const w of WEAPONS) {
+    const gold = camosOf(w).find(c => c.id === 'gold');
+    assert.equal(gold.mp, '15 kills in één potje');
+    assert.equal(gold.dmz, w.cls === 'launcher' ? '50 kills in één DMZ-potje' : '100 kills in één DMZ-potje');
+  }
+});

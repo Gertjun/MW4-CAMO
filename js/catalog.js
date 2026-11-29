@@ -105,7 +105,7 @@ export const WEAPONS = [
     ['Brown', 64, '3 kills zonder te sterven, 15 keer', '3 kills zonder schade, 50 keer'],
   ]),
   W('vel-46', 'VEL 46', 'smg', [9, 15, 22, 28, 33, 40, 47, 54], [
-    ['Jungle Shadow', 20, '20 kills liggend', '125 ADS-kills'],
+    ['Jungle Shadow', 20, '50 ADS-kills', '125 ADS-kills'],
     ['Ghast', 40, '20 kills liggend', '100 kills liggend'],
     ['Gunmetal', 60, '20 headshots', '75 headshots'],
   ]),
@@ -179,7 +179,7 @@ export const WEAPONS = [
   // Sniper rifles
   W('kg-7-vulcan', 'KG-7 Vulcan', 'sniper', [13, 22, 31, 38, 47, 54, 61, 69], [
     ['Treeline', 22, '10 hipfire-kills', '25 hipfire-kills'],
-    ['Spidersilk', 47, '20 headshots', '75 kills met Focus'],
+    ['Spidersilk', 47, '20 headshots', '75 headshots'],
     ['Tension', 75, '2 kills zonder schade, 20 keer', '2 kills zonder schade, 30 keer'],
   ]),
   W('astaroth-57', 'Astaroth .57', 'sniper', [10, 15, 20, 26, 32, 37, 42, 48], [
@@ -274,7 +274,7 @@ export function camosOf(weapon) {
   });
   const cm = CLASS_MASTERY[weapon.cls];
   const ov = weapon.ov || {};
-  list.push({ id: 'gold', group: 'mastery', name: 'Gold', ...GOLD_TASK, ...ov.gold });
+  list.push({ id: 'gold', group: 'mastery', name: 'Gold', ...GOLD_TASK, ...(weapon.cls === 'launcher' ? { dmz: '50 kills in één DMZ-potje' } : {}), ...ov.gold });
   list.push({ id: 'platinum', group: 'mastery', name: 'Platinum', ...cm.platinum, ...ov.platinum });
   list.push({ id: 'harmonic', group: 'mastery', name: 'Harmonic Break', ...cm.harmonic, ...ov.harmonic });
   return list;
