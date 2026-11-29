@@ -142,3 +142,20 @@ except Exception as exc:
     print('SECONDARY ERROR:',str(exc))
 with open('camo-audit-result.json','w') as f:json.dump(report,f,ensure_ascii=False,indent=2)
 if report['source_errors']:raise SystemExit(1)
+
+
+# One-time Warzone source availability probe; never changes catalog.
+print('WARZONE SOURCE PROBE')
+for url in ('https://codmunity.gg/camo-tracker/wz-mw4','https://metaradar.gg/modernwarfare4/camo-tracker'):
+    try:
+        req=urllib.request.Request(url,headers={'User-Agent':'MW4-CAMO one-time catalogue audit'})
+        with urllib.request.urlopen(req,timeout=45) as res: raw=res.read(8_000_001)
+        if len(raw)>8_000_000: raise ValueError('HTML too large')
+        html=raw.decode('utf-8')
+        print('WZ SOURCE:',url,'bytes:',len(raw))
+        for marker in ('warzoneChallenge','warzone_requirement','warzoneRequirement','wzChallenge','"warzone"','"wz"','__NEXT_DATA__','self.__next_f.push','Night Snow','Kitty Kaos','Harmonic Break','JAK 12','ZLR Talonhawk'):
+            print('WZ MARKER:',marker,'count:',html.lower().count(marker.lower()))
+        scripts=re.findall(r'<script\b[^>]*\bsrc=["\x27]([^"\x27]+)["\x27]',html,re.I)
+        print('WZ PUBLIC SCRIPT COUNT:',len(scripts))
+    except Exception as exc:
+        print('WZ SOURCE UNAVAILABLE:',url,str(exc))
