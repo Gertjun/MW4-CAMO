@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.34.5 – 2026-11-29
+
+- PM-40 Anvil: Night Snow (MP/DMZ), Recursive (MP), Urban Standard (MP) gecorrigeerd volgens [CODMunity](https://codmunity.gg/camo-tracker/mw4) en [Squad Up HQ](https://squadup-hq.com/camos.html).
+- FiNN LMG Thunderhead: level 59 volgens Squad Up HQ en [MW4 Camo Tracker](https://mw4camotracker.com/weapons/finn-lmg-camos).
+- Regressietest en eenmalig auditrapport toegevoegd; W7 blijft open. Geen wijzigingen aan record-ID’s.
+
 ## 1.34.4 – 2026-11-29
 
 - Mastery-camo’s vereisen eerdere Mastery-camo’s binnen dezelfde spelmodus; bestaande vinkjes blijven behouden.

@@ -233,3 +233,13 @@ test('Mastery-volgorde is onafhankelijk per modus en vereist alle eerdere camoâ€
     assert.deepEqual(earlierMasteryMissing(done, third), []);
   }
 });
+
+
+test('eenmalige audit: Anvil-opdrachten en Thunderhead-level', () => {
+  const camos = camosOf(weaponById('pm-40-anvil'));
+  for (const [id, mp, dmz] of [['sp1','25 kills met een voltreffer','25 kills met een voltreffer'],['sp2','2 kills zonder herladen, 5 keer','2 kills zonder herladen, 20 keer'],['sp3','40 kills in beweging','100 kills in beweging']]) {
+    const c = camos.find(c => c.id === id);
+    assert.deepEqual([c.mp,c.dmz],[mp,dmz]);
+  }
+  assert.equal(camosOf(weaponById('finn-lmg')).find(c=>c.id==='sp3').level,59);
+});

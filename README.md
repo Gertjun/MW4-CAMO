@@ -29,9 +29,11 @@ Momentopname, wordt niet bijgewerkt: `docs/FASE-1-AANBEVELINGEN.md`.
 
 ## Stand
 
+- 1.34.5: vier Anvil-opdrachten en Thunderhead-level gecorrigeerd na eenmalige audit. Zie [auditrapport](docs/CAMO-AUDIT.md). W7 blijft open; CI en praktijktest nog te verifiëren.
+
 - 1.34.4: Mastery-volgorde per spelmodus en Prestige-omschrijving gecorrigeerd. Bestaande voortgang blijft behouden; CI en praktijktest nog te verifiëren. W7 blijft open.
 
-Bijgewerkt: 29 november 2026 · releasekandidaat **1.34.4** met PWA-Core v1.4.0.
+Bijgewerkt: 29 november 2026 · releasekandidaat **1.34.5** met PWA-Core v1.4.0.
 
 - 1.34.1 gepubliceerd en main-tests groen. Ronde 2: zes MP-opdrachten, twee DMZ-opdrachten en twee Type 73-namen gecorrigeerd; volledige catalogusaudit blijft open (W7). Ronde 3: Spidersilk, Jungle Shadow en Gold voor de vier launchers gecorrigeerd. Optical Reverb en Chained blijven open. Versie 1.34.2 is gepubliceerd en getest. GitHub-controles vereist vóór merge; fysieke acceptatie niet uitgevoerd. Dit blok wordt aan het eind van elke sessie overschreven.
 
