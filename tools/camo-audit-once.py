@@ -22,7 +22,15 @@ try:
     req=urllib.request.Request(URL,headers={'User-Agent':'MW4-CAMO one-time catalogue audit'})
     with urllib.request.urlopen(req,timeout=45) as res: raw=res.read(5_000_001)
     if len(raw)>5_000_000: raise ValueError('CSV too large')
-    reader=csv.DictReader(io.StringIO(raw.decode('utf-8-sig')))
+    stream=io.StringIO(raw.decode('utf-8-sig'))
+    while True:
+        pos=stream.tell()
+        line=stream.readline()
+        if not line: raise ValueError('CSV has no header')
+        if line.strip() and not line.lstrip().startswith('#'):
+            stream.seek(pos)
+            break
+    reader=csv.DictReader(stream)
     headers=reader.fieldnames or []
     print('CSV headers:',headers)
     def col(*names):
@@ -65,4 +73,4 @@ for row in report['rows']:
     if row['status'] in ['candidate-difference','missing-local','manual-review']:print(json.dumps(row,ensure_ascii=False))
 for error in report['source_errors']:print('SOURCE ERROR:',error)
 with open('camo-audit-result.json','w') as f:json.dump(report,f,ensure_ascii=False,indent=2)
-if report['source_errors'] or not report['rows']:raise SystemExit(1)
+if report['source_errors'] or not report['rows'] or not any(r['reference'] and r['status']!='no-reference' for r in report['rows']):raise SystemExit(1)
