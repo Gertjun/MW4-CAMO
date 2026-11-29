@@ -1,0 +1,68 @@
+import csv, io, json, re, subprocess, urllib.request, collections
+from html.parser import HTMLParser
+
+URL = "https://mw4camotracker.com/data/mw4-camo-requirements/data.csv"
+catalog = json.loads(subprocess.check_output(["node","--input-type=module","-e", "import {WEAPONS,camosOf,PRESTIGE_CAMOS,MASTERY_CAMOS} from './js/catalog.js'; console.log(JSON.stringify({weapons:WEAPONS.map(w=>({name:w.name,id:w.id,camos:camosOf(w)})),prestige:PRESTIGE_CAMOS,mastery:MASTERY_CAMOS}));"],text=True))
+def norm(x): return re.sub(r'[^a-z0-9]+','',str(x).lower())
+def blank(x): return not x or x.strip().lower() in {'—','-','n/a','unknown','not published','null','not published officially'}
+def signature(s):
+    s=s.lower()
+    patterns=[
+      ('level',r'(?:weapon level|wapenlevel)\s*(\d+)'),
+    ]
+    for kind,p in patterns:
+        m=re.search(p,s)
+        if m:return (kind,int(m.group(1)))
+    aliases=[('headshot',r'headshot'),('hipfire',r'hip[ -]?fire'),('ads',r'\bads\b|aiming down sights'),('mounted',r'mounted'),('behind',r'from behind|van achteren'),('prone',r'prone|liggend'),('longshot',r'long[ -]?shot'),('pointblank',r'point[ -]?blank'),('double',r'double kill'),('reload',r'without reloading|zonder herladen'),('death',r'without dying|zonder te sterven'),('damage',r'without taking damage|without damage|zonder schade'),('singlematch',r'single match|one match|één (?:dmz-)?potje'),('jump',r'while jumping|tijdens het springen'),('oneshot',r'one[ -]?shot'),('suppressor',r'suppressor|silencer|demper'),('akimbo',r'akimbo'),('quickscope',r'quickscope'),('focus',r'focus'),('directhit',r'direct hit|voltreffer'),('moving',r'while moving|in beweging'),('crouch',r'crouch|gehurkt'),('trigger',r'without releasing the trigger|zonder de trekker los te laten'),('seconds',r'within .*seconds|binnen .*seconden')]
+    kinds=tuple(sorted(k for k,p in aliases if re.search(p,s)))
+    nums=tuple(int(n.replace(',','').replace('.','')) for n in re.findall(r'\d+(?:[,.]\d{3})*',s))
+    return (kinds,nums) if kinds and nums else None
+report={'source':URL,'catalog_weapons':len(catalog['weapons']),'rows':[],'unmatched_source_rows':[],'source_errors':[]}
+try:
+    req=urllib.request.Request(URL,headers={'User-Agent':'MW4-CAMO one-time catalogue audit'})
+    with urllib.request.urlopen(req,timeout=45) as res: raw=res.read(5_000_001)
+    if len(raw)>5_000_000: raise ValueError('CSV too large')
+    reader=csv.DictReader(io.StringIO(raw.decode('utf-8-sig')))
+    headers=reader.fieldnames or []
+    print('CSV headers:',headers)
+    def col(*names):
+        return next((h for h in headers if norm(h) in names),None)
+    weapon=col('weapon','weaponname');tier=col('tier','camotier','camo','tiername')
+    mp=col('mprequirement','mpchallenge','mp','multiplayerrequirement','multiplayerchallenge')
+    dmz=col('dmzrequirement','dmzchallenge','dmz')
+    evidence=col('evidence','evidencelabel','status','confidence')
+    if not all([weapon,tier,mp,dmz]): raise ValueError('Unrecognized CSV schema: '+str(headers))
+    ref={}
+    for row in reader:
+        key=(norm(row[weapon]),norm(row[tier]))
+        if key in ref: raise ValueError('Duplicate source key: '+str(key))
+        ref[key]=row
+    print('Reference rows:',len(ref))
+    used=set()
+    for w in catalog['weapons']:
+        for c in w['camos']:
+            id=c['id']
+            t='military'+id[3:] if id.startswith('mil') else 'special'+id[2:] if id.startswith('sp') else norm(c['name'])
+            k=(norm(w['name']),t)
+            row=ref.get(k)
+            if row: used.add(k)
+            for mode,column in [('mp',mp),('dmz',dmz)]:
+                if mode=='dmz' and id.startswith('mil'):continue
+                local=c.get(mode); external=row.get(column) if row else None
+                if blank(external):status='no-reference'
+                elif blank(local):status='missing-local'
+                elif signature(local) is not None and signature(local)==signature(external):status='candidate-match'
+                elif signature(local) is not None and signature(external) is not None:status='candidate-difference'
+                else:status='manual-review'
+                report['rows'].append(dict(weapon=w['name'],camo=c['name'],id=id,mode=mode,local=local,reference=external,evidence=row.get(evidence) if row and evidence else None,status=status))
+    report['unmatched_source_rows']=[list(k) for k in ref if k not in used]
+except Exception as exc:
+    report['source_errors'].append(str(exc))
+report['summary']=dict(collections.Counter(r['status'] for r in report['rows']))
+report['limitations']=['Candidate matches compare recognized challenge types and numeric values, not complete semantics.','Special names and unlock levels, Warzone, prestige and account mastery require additional verification.','Community reference data is not authoritative.']
+print(json.dumps(report['summary'],ensure_ascii=False))
+for row in report['rows']:
+    if row['status'] in ['candidate-difference','missing-local','manual-review']:print(json.dumps(row,ensure_ascii=False))
+for error in report['source_errors']:print('SOURCE ERROR:',error)
+with open('camo-audit-result.json','w') as f:json.dump(report,f,ensure_ascii=False,indent=2)
+if report['source_errors'] or not report['rows']:raise SystemExit(1)
