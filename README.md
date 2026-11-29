@@ -29,21 +29,13 @@ Momentopname, wordt niet bijgewerkt: `docs/FASE-1-AANBEVELINGEN.md`.
 
 ## Stand
 
-- 1.35.0: 210 Warzone-alternatieven bij 35 wapens; één vinkje per camo blijft behouden. Bron: CODMunity (29 november 2026); volledige extractiedekking, geen volledige onafhankelijke inhoudsverificatie.
+Bijgewerkt: 29 november 2026 · gepubliceerd **1.35.0**, PWA-Core v1.4.0.
 
-- 1.34.5: vier Anvil-opdrachten en Thunderhead-level gecorrigeerd na eenmalige audit. Zie [auditrapport](docs/CAMO-AUDIT.md). W7 blijft open; CI en praktijktest nog te verifiëren.
-
-- 1.34.4: Mastery-volgorde per spelmodus en Prestige-omschrijving gecorrigeerd. Bestaande voortgang blijft behouden; CI en praktijktest nog te verifiëren. W7 blijft open.
-
-Bijgewerkt: 29 november 2026 · releasekandidaat **1.35.0** met PWA-Core v1.4.0.
-
-- 1.34.1 gepubliceerd en main-tests groen. Ronde 2: zes MP-opdrachten, twee DMZ-opdrachten en twee Type 73-namen gecorrigeerd; volledige catalogusaudit blijft open (W7). Ronde 3: Spidersilk, Jungle Shadow en Gold voor de vier launchers gecorrigeerd. Optical Reverb en Chained blijven open. Versie 1.34.2 is gepubliceerd en getest. GitHub-controles vereist vóór merge; fysieke acceptatie niet uitgevoerd. Dit blok wordt aan het eind van elke sessie overschreven.
-
-- PWA-Core v1.4.0: gedeelde QR-koppeling zonder PIN of wachtwoord, bestaande v2-codes blijven ondersteund. De code geeft volledige toegang (Core D25). App-eigen QR-code verwijderd; fysieke acceptatie nog open (W4).
-- De changelog heeft nog geen regel voor 1.33.1 (W5), en PR #11 is gemerged zonder nieuw versienummer (W6).
-- Wapenlijst en camo's: bij met Season 1 tot en met de Warzone-mastery-camo's (1.33.0); wat nog onbekend is staat in W2 en W3.
-- Tombstones (sporen van verwijderde gegevens) worden bewust niet automatisch opgeruimd (D9 en W1).
-- Documenten en werkwijze volgen sinds 20 november de uniforme opbouw (D14): nieuw `ARCHITECTUUR.md`, W-nummers in de roadmap, wijzigingen via pull request.
+- Eenmalige automatische camo-audit W7 afgerond: 24 cataloguscorrecties, Mastery/Prestige-aanpassingen en 210 Warzone-alternatieven voor 35 wapens. Zie [auditrapport](docs/CAMO-AUDIT.md).
+- Tests en Pages-deployment groen op `30d6baa` ([Tests](https://github.com/Gertjun/MW4-CAMO/actions/runs/46299255365), [Pages](https://github.com/Gertjun/MW4-CAMO/actions/runs/46299255228)). Fysieke iPhone-acceptatie en inhoudelijke bronconflicten staan in W8; geen claim van volledige in-game verificatie.
+- JAK 12 en ZLR Talonhawk blijven buiten de actieve catalogus totdat beschikbaarheid en gegevens bevestigd zijn (W2). Ontbrekende gegevens en afbeeldingen: W3.
+- PWA-Core v1.4.0: gedeelde QR-koppeling zonder PIN of wachtwoord, bestaande v2-codes ondersteund; fysieke acceptatie W4.
+- Historische documentatiepunten W5/W6 en veilige tombstone-opruiming W1 blijven afzonderlijk open.
 
 ## Synchronisatie instellen
 

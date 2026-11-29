@@ -4,7 +4,7 @@
 
 - Warzone-alternatieven toegevoegd voor alle 105 Special- en 105 Completionist-camo’s van 35 wapens, op basis van [CODMunity](https://codmunity.gg/camo-tracker/wz-mw4).
 - Zelfde camo-ID’s en voortgang; Warzone zichtbaar in detailregels en tabeltooltip. Compacte overzichten houden MP als eerste opdracht.
-- Dekkingsregressietest toegevoegd. W7 blijft open voor onafhankelijke verificatie en bronconflicten.
+- Dekkingsregressietest toegevoegd. W7 (eenmalige automatische audit) afgerond; onafhankelijke verificatie, bronconflicten en fysieke acceptatie blijven W8.
 
 ## 1.34.5 – 2026-11-29
 

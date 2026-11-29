@@ -22,3 +22,18 @@ CSV [MW4 Camo Tracker](https://mw4camotracker.com/data/mw4-camo-requirements/) (
 ## Warzone-extractie (29 november 2026)
 
 [CODMunity](https://codmunity.gg/camo-tracker/wz-mw4), auditcommit `fb65630`, [run 46297903064](https://github.com/Gertjun/MW4-CAMO/actions/runs/46297903064): 210/210 huidige velden opgehaald; geen ontbrekende velden. 218 bronrecords inclusief extra wapens; JAK 12 en ZLR Talonhawk nog niet toegevoegd. Mar-9 is een spellingvariant van MAR-9. MetaRadar gaf HTTP 403. [MW4.GG](https://mw4.gg/camo-tracker/) bevestigt de algemene Gold-regel en gedeelde voortgang, niet alle individuele waarden. Vertaalde opdrachten opgenomen in 1.35.0; geen onafhankelijke volledige verificatie. Geen automatische productie-updates.
+
+## Administratieve afsluiting W7 / vervolg W8
+
+Eenmalige automatische audit afgerond met versie 1.35.0, merge `30d6baa40369d623549f274637dee0f0beae3dd5`, tests 46299255365 en Pages 46299255228 groen. Tijdelijke PR #24 wordt zonder merge gesloten; branch blijft behouden. Geen schema- of Core-wijziging. De resultaten zijn bronvergelijkingen, geen volledige in-game acceptatie.
+
+### Controlelijst (W8)
+
+- [ ] Kastov 762 Samnim: level 23/24 en MP 3/4 kills zonder te sterven; Yellow level 68/71.
+- [ ] FiNN Green Tiger level 38/39; Mosin-Nagant Fractal Snow en Sticker Shock levels 47/69 bevestigen; .50 GS Frosted 13/18, Splatter Ops 25/34, Red Tiger 37/50.
+- [ ] Hyeon Burst Kitty Kaos MP: volautomatisch/demper; Signal 50 Sunburn DMZ: one-shot/longshot; Mosin Fractal Snow DMZ: zonder herladen/sterven; Spidersilk, Optical Reverb en Chained; overige eerder gemelde conflicten in auditlogs.
+- [ ] Season 1 Military-levels: Cronen Osprey en CSG-35; ontbrekende Special-levels (W3). JAK 12 en ZLR Talonhawk beschikbaarheid (W2).
+- [ ] Warzone-challenges onafhankelijk bevestigen waar mogelijk; geen claim dat alle 210 inhoudelijk geverifieerd zijn. Gold en mastery-uitzonderingen bij twijfel in-game controleren.
+- [ ] iPhone: app bijwerken naar 1.35.0, bestaande voortgang controleren, M4 Gold en PM-40 Anvil Night Snow uitklappen; drie modi zichtbaar, één vinkje. Controleer offline heropenen en weergave op telefoon.
+
+Geen extra apprelease voor deze administratieve afsluiting.
