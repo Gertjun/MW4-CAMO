@@ -111,7 +111,10 @@ def secondary():
         matched.add(w['id'])
         m=candidates[0]
         levels=[int(x) for x in re.findall(r'\d+',m.group(2))]
-        specials=re.findall(r'([^;:]+?)\s*\(Lv\s*(\d+)\):\s*(.*?)\s+in MP,\s*(.*?)\s+in DMZ(?:;|$)',m.group(3),re.I)
+        specials=re.findall(r'([^;:]+?)\s*\(Lv\s*(\d+)\):\s*(.*?)\s+in MP,\s*(.*?)\s+in DMZ\s*(?:[;.]|$)',m.group(3).strip(),re.I)
+        if len(levels)!=8 or len(specials)!=3:
+            print('SECONDARY PARSE FAILURE:',w['name'],repr(m.group(3)))
+            raise ValueError('Incomplete secondary camo coverage: '+w['name'])
         print('SECONDARY COVERAGE:',w['name'],len(levels),len(specials))
         for i,c in enumerate(w['camos'][:8]):
             if i>=len(levels):continue
@@ -130,7 +133,7 @@ def secondary():
     print('SECONDARY SUMMARY:',json.dumps(dict(collections.Counter(r['status'] for r in out))))
     for row in out:
         if row['status'] not in ('match','candidate-match'):print('SECONDARY:',json.dumps(row,ensure_ascii=False))
-    if len(matched)<30:raise ValueError('Insufficient secondary weapon coverage: '+str(len(matched)))
+    if len(matched)!=33 or len(out)!=660:raise ValueError('Insufficient secondary coverage: '+str((len(matched),len(out))))
     return out
 try:
     report['secondary']=secondary()
