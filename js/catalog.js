@@ -286,7 +286,7 @@ export const CAMOS_PER_WEAPON = 14;
 // Record-id in de kluis: "<wapen-id>:<camo-id>" (net als de gewone camo's).
 export const PRESTIGE_CAMOS = [
   { id: 'pres1', group: 'prestige', n: 1, name: 'Pyroclast', mp: 'Bereik Weapon Prestige 1' },
-  { id: 'pres2', group: 'prestige', n: 2, name: 'Pyroclast Terminus', mp: 'Bereik het maximale level van het wapen (verschilt per wapen)' },
+  { id: 'pres2', group: 'prestige', n: 2, name: 'Pyroclast Terminus', mp: 'Bereik het maximale wapenlevel binnen Weapon Prestige 1' },
   { id: 'pres3', group: 'prestige', n: 3, name: 'Pyroclast Scatter', mp: 'Bereik Weapon Prestige Master Level 150' },
   { id: 'pres4', group: 'prestige', n: 4, name: 'Pyroclast Cascade', mp: 'Bereik Weapon Prestige Master Level 250' },
 ];
