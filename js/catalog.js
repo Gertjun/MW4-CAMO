@@ -32,7 +32,7 @@ export const GOLD_TASK = { mp: '15 kills in één potje', dmz: '100 kills in é�
 export const CLASS_MASTERY = {
   ar: { platinum: { mp: '50 headshots', dmz: '100 headshots' }, harmonic: { mp: '25 double kills', dmz: '50 double kills' } },
   smg: { platinum: { mp: '25 kills van achteren', dmz: '75 kills van achteren' }, harmonic: { mp: '50 hipfire-kills', dmz: '100 hipfire-kills' } },
-  shotgun: { platinum: { mp: '125 hipfire-kills', dmz: '125 hipfire-kills' }, harmonic: { mp: '2 kills zonder herladen, 25 keer', dmz: '2 kills zonder herladen, 50 keer' } },
+  shotgun: { platinum: { mp: '50 hipfire-kills', dmz: '125 hipfire-kills' }, harmonic: { mp: '2 kills zonder herladen, 25 keer', dmz: '2 kills zonder herladen, 50 keer' } },
   lmg: { platinum: { mp: '3 kills zonder te sterven, 15 keer', dmz: '3 kills zonder schade, 50 keer' }, harmonic: { mp: '2 kills zonder de trekker los te laten, 25 keer', dmz: '2 kills zonder de trekker los te laten, 75 keer' } },
   marksman: { platinum: { mp: '75 kills liggend', dmz: '150 kills liggend' }, harmonic: { mp: '75 one-shot-kills', dmz: '150 one-shot-kills' } },
   sniper: { platinum: { mp: '75 kills liggend', dmz: '150 kills liggend' }, harmonic: { mp: '75 one-shot-kills', dmz: '150 one-shot-kills' } },
@@ -196,8 +196,8 @@ export const WEAPONS = [
   // Pistolen
   W('sang-9mm', 'SANG 9mm', 'pistol', [9, 13, 17, 21, 25, 28, 31, 35], [
     ['Autumn', 13, '25 ADS-kills', '75 ADS-kills'],
-    ['Snakeskin', 25, '50 kills met akimbo', '3 kills zonder schade, 15 keer'],
-    ['Space Time', 38, '3 kills zonder te sterven, 5 keer', '125 kills met akimbo'],
+    ['Snakeskin', 25, '3 kills zonder te sterven, 5 keer', '3 kills zonder schade, 15 keer'],
+    ['Space Time', 38, '50 kills met akimbo', '125 kills met akimbo'],
   ]),
   W('krait-p68', 'Krait P68', 'pistol', [10, 14, 18, 22, 25, 28, 32, 35], [
     ['Off Grid', 13, '15 kills terwijl je aan een richel hangt', '50 kills terwijl je aan een richel hangt'],

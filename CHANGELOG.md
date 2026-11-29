@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.34.1 – 2026-11-29
+
+- Snakeskin en Space Time (SANG 9mm) gecorrigeerd volgens [Activision](https://www.callofduty.com/en/blog/2026/10/call-of-duty-modern-warfare-4-ready-for-launch-progression-prestige).
+- Rezi 12 Platinum: 50 hipfire-kills in MP, bevestigd door [CODMunity](https://codmunity.gg/weapon/mw4/rezi-12) en [BossLobbies](https://bosslobbies.com/guides/modern-warfare-4/weapons/rezi-12/).
+- Camo-ID's en DMZ-opdrachten behouden; regressietest toegevoegd. Verdere audit blijft open (W7).
+
 ## 1.34.0 – 2026-11-25
 
 - PWA-Core v1.4.0: QR-koppeling en tekstcode zonder PIN of kluiswachtwoord. Deel deze volledige toegang uitsluitend met je eigen apparaat (Core D25). Legacy v2 blijft ondersteund.

@@ -110,3 +110,16 @@ test('mastery-camo’s komen allemaal tegelijk vrij en zijn accountbreed', () =>
   const ids = doneWith(...WEAPONS.slice(0, 33).map((w) => key(w.id, 'harmonic')));
   assert.equal(masteryMissing(ids), null);
 });
+
+test('gecontroleerde camo-opdrachten behouden hun IDs en DMZ-waarden', () => {
+  const sang = camosOf(weaponById('sang-9mm'));
+  for (const [id, name, mp, dmz] of [['sp2', 'Snakeskin', '3 kills zonder te sterven, 5 keer', '3 kills zonder schade, 15 keer'], ['sp3', 'Space Time', '50 kills met akimbo', '125 kills met akimbo']]) {
+    const camo = sang.find(c => c.id === id);
+    assert.deepEqual([camo.name, camo.mp, camo.dmz], [name, mp, dmz]);
+  }
+  for (const id of ['rezi-12', 'warlord']) {
+    const camo = camosOf(weaponById(id)).find(c => c.id === 'platinum');
+    assert.equal(camo.mp, '50 hipfire-kills');
+    assert.equal(camo.dmz, '125 hipfire-kills');
+  }
+});
