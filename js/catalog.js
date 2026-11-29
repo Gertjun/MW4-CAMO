@@ -89,7 +89,7 @@ export const WEAPONS = [
   ]),
   W('cronen-squall', 'Cronen Squall', 'ar', [10, 17, 24, 31, 39, 45, 54, 60], [
     ['Oni', 24, '20 point-blank-kills', '75 point-blank-kills'],
-    ['Urban Smoke', 45, '20 mounted kills', '20 mounted kills'],
+    ['Urban Smoke', 45, '20 mounted kills', '75 mounted kills'],
     ['Optical Reverb', 67, '3 kills zonder te sterven, 15 keer', '50 ADS-kills'],
   ]),
   S(1, 'cronen-osprey', 'Cronen Osprey', 'ar', [9, 13, 16, 20, 23, 26, 29, 33], [
@@ -150,8 +150,8 @@ export const WEAPONS = [
   ]),
   W('type-73', 'Type 73', 'lmg', [12, 19, 26, 34, 41, 48, 55, 61], [
     ['Ash Pine', 23, '20 mounted kills', '75 mounted kills'],
-    ['Mineral', 45, '10 double kills', '30 double kills'],
-    ['Tiger Swipe', 65, '40 headshots', '100 headshots'],
+    ['Outcrop', 45, '10 double kills', '30 double kills'],
+    ['Foxtrail', 65, '40 headshots', '100 headshots'],
   ]),
   W('apoc-338', 'APOC-338', 'lmg', [9, 15, 22, 26, 33, 40, 44, 51], [
     ['Phantom Flux', 15, '20 hipfire-kills', '75 hipfire-kills'],
@@ -172,7 +172,7 @@ export const WEAPONS = [
   ]),
   W('mosin-nagant', 'Mosin-Nagant', 'marksman', [10, 17, 25, 31, 38, 47, 55, 61], [
     ['Ice Sheer', 25, '25 headshots', '75 headshots'],
-    ['Fractal Snow', null, '2 kills zonder herladen, 10 keer', '2 kills zonder te sterven, 30 keer'],
+    ['Fractal Snow', null, '2 kills zonder herladen, 10 keer', '2 kills zonder herladen, 30 keer'],
     ['Sticker Shock', null, '100 kills met Focus', '250 kills met Focus'],
   ]),
 
@@ -210,8 +210,8 @@ export const WEAPONS = [
     ['Red Tiger', 50, '30 point-blank-kills', '75 point-blank-kills'],
   ]),
   W('mojave-357', 'Mojave .357', 'pistol', [9, 13, 18, 22, 26, 30, 35, 40], [
-    ['Miami', 16, '20 headshots', '50 one-shot-kills'],
-    ['Wallpaper', 30, '7 double kills', '2 kills zonder herladen, 20 keer'],
+    ['Miami', 16, '15 one-shot-kills', '50 one-shot-kills'],
+    ['Wallpaper', 30, '2 kills zonder herladen, 10 keer', '2 kills zonder herladen, 20 keer'],
     ['Garland', 44, '30 point-blank-kills', '75 point-blank-kills'],
   ]),
 
@@ -222,13 +222,13 @@ export const WEAPONS = [
     ['Digital Fall', 46, '30 killstreaks of voertuigen vernietigen', '50 killstreaks of voertuigen vernietigen'],
   ]),
   W('rpg-8', 'RPG-8', 'launcher', [6, 11, 16, 21, 26, 31, 36, 41], [
-    ['Digi Bark', 16, '10 kills met een voltreffer', '25 kills liggend'],
-    ['Stone Bits', 31, '5 double kills', '25 longshot-kills'],
+    ['Digi Bark', 16, '10 kills liggend', '25 kills liggend'],
+    ['Stone Bits', 31, '10 longshot-kills', '25 longshot-kills'],
     ['Bubblegum Ops', 46, '30 killstreaks of voertuigen vernietigen', '50 killstreaks of voertuigen vernietigen'],
   ]),
   W('jokr', 'JOKR', 'launcher', [6, 11, 16, 21, 26, 31, 36, 41], [
-    ['Thicket', 16, '10 kills met een voltreffer', '15 double kills'],
-    ['Tectonic', 31, '5 double kills', '25 longshot-kills'],
+    ['Thicket', 16, '5 double kills', '15 double kills'],
+    ['Tectonic', 31, '10 longshot-kills', '25 longshot-kills'],
     ['Blue Tiger', 46, '30 killstreaks of voertuigen vernietigen', '50 killstreaks of voertuigen vernietigen'],
   ]),
   W('pm-40-anvil', 'PM-40 Anvil', 'launcher', [6, 11, 16, 21, 26, 31, 36, 41], [

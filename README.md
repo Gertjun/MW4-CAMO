@@ -29,9 +29,9 @@ Momentopname, wordt niet bijgewerkt: `docs/FASE-1-AANBEVELINGEN.md`.
 
 ## Stand
 
-Bijgewerkt: 29 november 2026 · releasekandidaat **1.34.1** met PWA-Core v1.4.0.
+Bijgewerkt: 29 november 2026 · releasekandidaat **1.34.2** met PWA-Core v1.4.0.
 
-- Drie MP-opdrachten gecorrigeerd (SANG 9mm en Rezi 12); volledige catalogusaudit blijft open (W7). GitHub-controles vereist vóór merge; fysieke acceptatie niet uitgevoerd. Dit blok wordt aan het eind van elke sessie overschreven.
+- 1.34.1 gepubliceerd en main-tests groen. Ronde 2: zes MP-opdrachten, twee DMZ-opdrachten en twee Type 73-namen gecorrigeerd; volledige catalogusaudit blijft open (W7). Spidersilk en Optical Reverb blijven ongewijzigd wegens bronconflicten. GitHub-controles vereist vóór merge; fysieke acceptatie niet uitgevoerd. Dit blok wordt aan het eind van elke sessie overschreven.
 
 - PWA-Core v1.4.0: gedeelde QR-koppeling zonder PIN of wachtwoord, bestaande v2-codes blijven ondersteund. De code geeft volledige toegang (Core D25). App-eigen QR-code verwijderd; fysieke acceptatie nog open (W4).
 - De changelog heeft nog geen regel voor 1.33.1 (W5), en PR #11 is gemerged zonder nieuw versienummer (W6).
