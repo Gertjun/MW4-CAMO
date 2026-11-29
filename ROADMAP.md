@@ -13,7 +13,7 @@ Elk punt heeft een vast W-nummer dat nooit opnieuw wordt gebruikt (tot 20 novemb
 - W6 **Nieuwe versie voor PR #11** — De aparte weergave van QR-code en pincode is na 1.33.1 gemerged zonder nieuw versienummer; geïnstalleerde apps halen hem daardoor misschien niet op. `version` in `js/config.js` en `VERSION` in `sw.js` ophogen.
 
 ## Seizoensgegevens
-- W8 **In-game verificatie en iPhone-acceptatie** — Zie de resterende controlelijst in [CAMO-AUDIT.md](docs/CAMO-AUDIT.md). Geen nieuwe automatische audit vereist. Verifieer bronconflicten, ontbrekende onafhankelijke bevestiging en Warzone-weergave; bestaande waarden behouden tot bewijs.
+- W8 **In-game verificatie** — Zie de resterende controlelijst in [CAMO-AUDIT.md](docs/CAMO-AUDIT.md). Geen nieuwe automatische audit vereist. Verifieer bronconflicten en ontbrekende onafhankelijke bevestiging; bestaande waarden behouden tot bewijs.
 - W2 **Wapenlijst Season 1 bijwerken** — Later in Season 1 komen de JAK 12 (shotgun) en de ZLR Talonhawk (melee) via events; beschikbaarheid en volledige opdrachten nog niet voldoende bevestigd voor opname.
 - W3 **Ontbrekende gegevens aanvullen** — Wapenlevels van de speciale camo's van Cronen Osprey, CSG-35 en Mosin-Nagant (Fractal Snow, Sticker Shock), de DMZ-opdracht van Chained, en afbeeldingen van de zes Season 1-camo's en de drie Warzone-mastery-camo's.
 

@@ -17,7 +17,7 @@ CSV [MW4 Camo Tracker](https://mw4camotracker.com/data/mw4-camo-requirements/) (
 
 - Kastov Samnim 23/24 en 3/4 kills, Yellow 68/71; Green Tiger 38/39; Mosin Fractal Snow 47 en Sticker Shock 69 slechts één expliciete bron voor beide gates; .50 GS levels 13/18, 25/34, 37/50. Niet automatisch overschrijven.
 - Kitty Kaos MP, Sunburn DMZ, Spidersilk, Optical Reverb, Chained en overige bronconflicten in-game verifiëren. [NeuralBoost](https://neuralboost.gg/blog/guides/mw4/camos) meldt conflicten.
-- Season 1, Warzone per wapen, overige mastery en volledige dekking blijven W7. De 26 handmatige beoordelingen zijn deels vertaalverschillen.
+- Season 1, Warzone per wapen, overige mastery en volledige dekking blijven restpunten in W8. De 26 handmatige beoordelingen zijn deels vertaalverschillen.
 
 ## Warzone-extractie (29 november 2026)
 
@@ -25,7 +25,7 @@ CSV [MW4 Camo Tracker](https://mw4camotracker.com/data/mw4-camo-requirements/) (
 
 ## Administratieve afsluiting W7 / vervolg W8
 
-Eenmalige automatische audit afgerond met versie 1.35.0, merge `30d6baa40369d623549f274637dee0f0beae3dd5`, tests 46299255365 en Pages 46299255228 groen. Tijdelijke PR #24 wordt zonder merge gesloten; branch blijft behouden. Geen schema- of Core-wijziging. De resultaten zijn bronvergelijkingen, geen volledige in-game acceptatie.
+Eenmalige automatische audit afgerond met versie 1.35.0, merge `30d6baa40369d623549f274637dee0f0beae3dd5`, tests 46299255365 en Pages 46299255228 groen. Tijdelijke PR #24 is zonder merge gesloten; branch blijft behouden. Geen schema- of Core-wijziging. De resultaten zijn bronvergelijkingen, geen volledige in-game acceptatie.
 
 ### Controlelijst (W8)
 
@@ -34,6 +34,6 @@ Eenmalige automatische audit afgerond met versie 1.35.0, merge `30d6baa40369d623
 - [ ] Hyeon Burst Kitty Kaos MP: volautomatisch/demper; Signal 50 Sunburn DMZ: one-shot/longshot; Mosin Fractal Snow DMZ: zonder herladen/sterven; Spidersilk, Optical Reverb en Chained; overige eerder gemelde conflicten in auditlogs.
 - [ ] Season 1 Military-levels: Cronen Osprey en CSG-35; ontbrekende Special-levels (W3). JAK 12 en ZLR Talonhawk beschikbaarheid (W2).
 - [ ] Warzone-challenges onafhankelijk bevestigen waar mogelijk; geen claim dat alle 210 inhoudelijk geverifieerd zijn. Gold en mastery-uitzonderingen bij twijfel in-game controleren.
-- [ ] iPhone: app bijwerken naar 1.35.0, bestaande voortgang controleren, M4 Gold en PM-40 Anvil Night Snow uitklappen; drie modi zichtbaar, één vinkje. Controleer offline heropenen en weergave op telefoon.
+- [x] iPhone (alle zes tests door gebruiker bevestigd): app bijwerken naar 1.35.0, bestaande voortgang controleren, M4 Gold en PM-40 Anvil Night Snow uitklappen; drie modi zichtbaar, één vinkje. Controleer offline heropenen en weergave op telefoon.
 
 Geen extra apprelease voor deze administratieve afsluiting.
