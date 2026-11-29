@@ -146,7 +146,7 @@ export const WEAPONS = [
   W('finn-lmg', 'FiNN LMG', 'lmg', [12, 18, 24, 31, 37, 42, 48, 53], [
     ['Desert Tactics', 18, '20 point-blank-kills', '75 point-blank-kills'],
     ['Green Tiger', 39, '2 kills zonder herladen, 10 keer', '2 kills zonder herladen, 30 keer'],
-    ['Thunderhead', 60, '30 longshot-kills', '100 longshot-kills'],
+    ['Thunderhead', 59, '30 longshot-kills', '100 longshot-kills'],
   ]),
   W('type-73', 'Type 73', 'lmg', [12, 19, 26, 34, 41, 48, 55, 61], [
     ['Ash Pine', 23, '20 mounted kills', '75 mounted kills'],
@@ -232,9 +232,9 @@ export const WEAPONS = [
     ['Blue Tiger', 46, '30 killstreaks of voertuigen vernietigen', '50 killstreaks of voertuigen vernietigen'],
   ]),
   W('pm-40-anvil', 'PM-40 Anvil', 'launcher', [6, 11, 16, 21, 26, 31, 36, 41], [
-    ['Night Snow', 16, '10 kills met een voltreffer', '10 kills met een voltreffer'],
-    ['Recursive', 31, '5 double kills', '2 kills zonder herladen, 20 keer'],
-    ['Urban Standard', 46, '30 killstreaks of voertuigen vernietigen', '100 kills in beweging'],
+    ['Night Snow', 16, '25 kills met een voltreffer', '25 kills met een voltreffer'],
+    ['Recursive', 31, '2 kills zonder herladen, 5 keer', '2 kills zonder herladen, 20 keer'],
+    ['Urban Standard', 46, '40 kills in beweging', '100 kills in beweging'],
   ]),
 
   // Melee
