@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.34.2 – 2026-11-29
+
+- Zes MP-opdrachten gecorrigeerd voor Mojave .357, RPG-8 en JOKR ([NeuralBoost](https://neuralboost.gg/blog/guides/mw4/camos), [CODMunity](https://codmunity.gg/camo-tracker/mw4)).
+- Type 73: Outcrop en Foxtrail op bestaande slots ([COD Central](https://codcentral.net/blog/mw4-dmz-camo-challenges/type-73/), [COD Loadout](https://codloadout.gitlab.io/mw4/camos/)).
+- Fractal Snow en Urban Smoke: DMZ-opdrachten gecorrigeerd ([Dexerto](https://www.dexerto.com/wikis/modern-warfare-4/camo-tracker/), [COD Central](https://codcentral.net/blog/mw4-dmz-camo-challenges/)).
+- Bestaande record-ID's behouden. Spidersilk en Optical Reverb niet gewijzigd wegens bronconflicten. W7 blijft open.
+
 ## 1.34.1 – 2026-11-29
 
 - Snakeskin en Space Time (SANG 9mm) gecorrigeerd volgens [Activision](https://www.callofduty.com/en/blog/2026/10/call-of-duty-modern-warfare-4-ready-for-launch-progression-prestige).

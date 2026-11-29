@@ -123,3 +123,85 @@ test('gecontroleerde camo-opdrachten behouden hun IDs en DMZ-waarden', () => {
     assert.equal(camo.dmz, '125 hipfire-kills');
   }
 });
+
+
+test('camo-audit ronde 2 behoudt slots en corrigeert opdrachten', () => {
+  const expected = [
+  [
+    "mojave-357",
+    "sp1",
+    "Miami",
+    "15 one-shot-kills",
+    null
+  ],
+  [
+    "mojave-357",
+    "sp2",
+    "Wallpaper",
+    "2 kills zonder herladen, 10 keer",
+    null
+  ],
+  [
+    "rpg-8",
+    "sp1",
+    "Digi Bark",
+    "10 kills liggend",
+    null
+  ],
+  [
+    "rpg-8",
+    "sp2",
+    "Stone Bits",
+    "10 longshot-kills",
+    null
+  ],
+  [
+    "jokr",
+    "sp1",
+    "Thicket",
+    "5 double kills",
+    null
+  ],
+  [
+    "jokr",
+    "sp2",
+    "Tectonic",
+    "10 longshot-kills",
+    null
+  ],
+  [
+    "type-73",
+    "sp2",
+    "Outcrop",
+    "10 double kills",
+    null
+  ],
+  [
+    "type-73",
+    "sp3",
+    "Foxtrail",
+    "40 headshots",
+    null
+  ],
+  [
+    "mosin-nagant",
+    "sp2",
+    "Fractal Snow",
+    "2 kills zonder herladen, 10 keer",
+    "2 kills zonder herladen, 30 keer"
+  ],
+  [
+    "cronen-squall",
+    "sp2",
+    "Urban Smoke",
+    "20 mounted kills",
+    "75 mounted kills"
+  ]
+];
+  for (const [weapon, id, name, mp, dmz] of expected) {
+    const camo = camosOf(weaponById(weapon)).find(c => c.id === id);
+    assert.equal(camo.name, name);
+    assert.equal(camo.mp, mp);
+    if (dmz !== null) assert.equal(camo.dmz, dmz);
+  }
+});
