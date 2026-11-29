@@ -159,3 +159,23 @@ for url in ('https://codmunity.gg/camo-tracker/wz-mw4','https://metaradar.gg/mod
         print('WZ PUBLIC SCRIPT COUNT:',len(scripts))
     except Exception as exc:
         print('WZ SOURCE UNAVAILABLE:',url,str(exc))
+
+
+# Inspect bounded public data around sample camos; do not dump whole pages.
+for url in ('https://codmunity.gg/camo-tracker/wz-mw4','https://mw4.gg/camo-tracker/'):
+    try:
+        req=urllib.request.Request(url,headers={'User-Agent':'MW4-CAMO one-time catalogue audit'})
+        with urllib.request.urlopen(req,timeout=45) as res: raw=res.read(8_000_001)
+        if len(raw)>8_000_000: raise ValueError('HTML too large')
+        html=raw.decode('utf-8')
+        print('WZ STRUCTURE SOURCE:',url,len(raw))
+        for marker in ('Night Snow','Kitty Kaos','Fractal Snow','warzoneRequirement','warzone_requirement','warzoneChallenge','8 player kills'):
+            hits=list(re.finditer(re.escape(marker),html,re.I))
+            print('WZ STRUCTURE MARKER:',marker,len(hits))
+            for hit in hits[:1]:
+                sample=html[max(0,hit.start()-300):hit.end()+500]
+                # JSON encoding keeps source content inert in CI logs.
+                print('WZ STRUCTURE SAMPLE:',json.dumps(sample,ensure_ascii=True))
+        print('WZ STRUCTURE SCRIPT TYPES:',collections.Counter(re.findall(r'<script\b[^>]*\btype=["\x27]([^"\x27]+)["\x27]',html,re.I)))
+    except Exception as exc:
+        print('WZ STRUCTURE ERROR:',url,str(exc))
