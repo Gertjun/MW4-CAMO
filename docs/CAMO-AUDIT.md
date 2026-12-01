@@ -25,7 +25,7 @@ CSV [MW4 Camo Tracker](https://mw4camotracker.com/data/mw4-camo-requirements/) (
 
 ## Administratieve afsluiting W7 / vervolg W8
 
-Eenmalige automatische audit afgerond met versie 1.35.0, merge `30d6baa40369d623549f274637dee0f0beae3dd5`, tests 46299255365 en Pages 46299255228 groen. Tijdelijke PR #24 is zonder merge gesloten; branch blijft behouden. Geen schema- of Core-wijziging. De resultaten zijn bronvergelijkingen, geen volledige in-game acceptatie.
+Eenmalige automatische audit afgerond met versie 1.35.0, merge `30d6baa40369d623549f274637dee0f0beae3dd5`, tests 46299255365 en Pages 46299255228 groen. Tijdelijke PR #24 is zonder merge gesloten; de oorspronkelijke auditcode is als historisch bronbestand bewaard (zie hieronder). Geen schema- of Core-wijziging. De resultaten zijn bronvergelijkingen, geen volledige in-game acceptatie.
 
 ### Controlelijst (W8)
 
@@ -37,3 +37,7 @@ Eenmalige automatische audit afgerond met versie 1.35.0, merge `30d6baa40369d623
 - [x] iPhone (alle zes tests door gebruiker bevestigd): app bijwerken naar 1.35.0, bestaande voortgang controleren, M4 Gold en PM-40 Anvil Night Snow uitklappen; drie modi zichtbaar, één vinkje. Controleer offline heropenen en weergave op telefoon.
 
 Geen extra apprelease voor deze administratieve afsluiting.
+
+## Archief eenmalige auditcode (1 december 2026)
+
+De oorspronkelijke Python-bron staat ongewijzigd in [archive/camo-audit-once-2026-11-29.py.txt](archive/camo-audit-once-2026-11-29.py.txt), afkomstig van commit `fb65630e44c98434a02e543b0a3671e19fea3e7d`, Git-blob `7deebda879238c2e4a3d52a987bad49d9c1f25b7`. Het bestand is bewust tekst, geen actieve tool of workflow. De oorspronkelijke tijdelijke CI-configuratie draaide Python 3 met Node 22 op Ubuntu, contents: read, uitsluitend voor de audit-PR. De workflow is niet overgenomen. Het programma gebruikte historische bronformaten en vaste aantallen (33/35 wapens); hergebruik vereist controle en aanpassing aan de actuele catalogus. Het mag niet automatisch de catalogus wijzigen. Geen nieuwe audit uitgevoerd.
