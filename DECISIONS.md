@@ -61,3 +61,6 @@ Besluiten die een volgende sessie moet kennen. Oude besluiten pas je niet aan; e
 ### D16 – Warzone als alternatief bij bestaande camo (29 nov 2026)
 - **Besluit:** D1 geldt ook voor Warzone. Eén vinkje per wapencamo; `wz` bevat de alternatieve opdracht. Accountbrede Mastery blijft per modus.
 - **Waarom:** gedeelde vrijspeelvoortgang; geen migratie of dubbele registratie.
+
+### D17 – Eenmalige audit afsluiten (29 nov 2026)
+- **Besluit:** W7 technisch en administratief afronden; resterende inhoudelijke verificatie en fysieke acceptatie naar W8. Geen geplande audit, tijdelijke workflow niet mergen. Onzekere gegevens niet overschrijven zonder bewijs; aangekondigde wapens pas opnemen bij bevestigde beschikbaarheid.

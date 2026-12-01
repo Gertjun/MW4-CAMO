@@ -145,3 +145,7 @@ python3 -m http.server 8080      # app lokaal openen op http://localhost:8080
 ```
 
 Service workers en Web Crypto werken alleen via `https://` of `localhost`. GitHub Actions (`.github/workflows/tests.yml`) draait dezelfde drie controles bij elke pull request.
+
+### Warzone-opdrachten
+
+De catalogus levert optioneel `wz` naast `mp` en `dmz` voor dezelfde wapencamo. Dit zijn alternatieve opdrachten, geen nieuwe voortgangsrecords. De detailregel en tabeltooltip tonen Warzone; compacte overzichten houden MP vooraan.
