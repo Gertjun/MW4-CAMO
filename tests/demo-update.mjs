@@ -72,7 +72,12 @@ try {
   await page.getByRole('button',{name:'+ Nieuwe loadout',exact:true}).click();
   const editor=page.getByRole('dialog',{name:'Nieuwe loadout',exact:true});
   await editor.getByLabel('Naam',{exact:true}).fill('Synthetische upgrade loadout');
-  await editor.getByRole('combobox',{name:'Primair wapen',exact:true}).selectOption('han-86');
+  // De 1.35.0-editor gebruikt een fieldset-legenda 'Primair wapen'
+  // en een select met label 'Wapen', niet de kandidaat-comboboxnaam.
+  const primary=editor.getByRole('group',{name:'Primair wapen',exact:true}).getByRole('combobox',{name:'Wapen',exact:true});
+  await primary.waitFor({state:'visible'});
+  await primary.selectOption('han-86');
+  assert.equal(await primary.inputValue(),'han-86');
   await editor.getByLabel('Notitie',{exact:true}).fill('Synthetische oude notitie');
   await editor.getByRole('button',{name:'Opslaan',exact:true}).click();
   await page.getByRole('heading',{name:'Synthetische upgrade loadout',exact:true}).waitFor();
