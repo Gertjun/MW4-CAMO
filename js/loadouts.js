@@ -90,6 +90,9 @@ function currentValues(container) {
 
 function weaponFieldset(prefix, legend, slot, allowNone) {
   const select = weaponSelect(`${prefix}-weapon`, slot?.weaponId, allowNone);
+  // Onderscheid beide wapenkeuzes ook voor hulptechnologie, onafhankelijk
+  // van de geselecteerde optie en de impliciete veldlabelberekening.
+  select.setAttribute('aria-label', legend);
   const hint = h('p', { class: 'hint att-hint' });
   const inputs = h('div', { class: 'att-inputs' });
 

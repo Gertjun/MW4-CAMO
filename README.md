@@ -29,13 +29,13 @@ Momentopname, wordt niet bijgewerkt: `docs/FASE-1-AANBEVELINGEN.md`.
 
 ## Stand
 
-Bijgewerkt: 29 november 2026 · gepubliceerd **1.35.0**, PWA-Core v1.4.0.
+Bijgewerkt: 3 december 2026 · gepubliceerd 1.35.0/Core 1.4.0; ontwikkelkandidaat 1.36.0/Core 1.6.0 in [PR #30](https://github.com/Gertjun/MW4-CAMO/pull/30). Technisch gevalideerde broncommit `57647ce2a91661ab151287f046714a3e7fc3a9db`: [CI #134](https://github.com/Gertjun/MW4-CAMO/actions/runs/47203065992) groen (82/82 Node, 14/14 functionele browserproeven zonder retry en 2/2 vergelijkende proeven, echte upgrade/offline heropening, pin/precache). [Portfolio-compatibiliteit #3](https://github.com/Gertjun/PWA-Core/actions/runs/47211374216) geslaagd op dezelfde broncommit. Schema 4, catalogus en opslagidentiteit ongewijzigd. De updatebanner overlapt de vergrendelknop niet meer; Chromium/WebKit-proeven bij drie schermbreedtes groen. D1 inclusief gedocumenteerde beperkingen blijft van kracht. Fysieke praktijkcontrole na publicatie; geen merge, formele kandidaatacceptatie of publicatie. Zie [fasebewijs](docs/PWA-FASE-7.md).
 
 - Eenmalige automatische camo-audit W7 afgerond: 24 cataloguscorrecties, Mastery/Prestige-aanpassingen en 210 Warzone-alternatieven voor 35 wapens. Zie [auditrapport](docs/CAMO-AUDIT.md).
 - Tests en Pages-deployment groen op `30d6baa` ([Tests](https://github.com/Gertjun/MW4-CAMO/actions/runs/46299255365), [Pages](https://github.com/Gertjun/MW4-CAMO/actions/runs/46299255228)). Alle zes fysieke iPhone-praktijktests door gebruiker bevestigd; inhoudelijke bronconflicten staan in W8; geen claim van volledige in-game verificatie.
 - JAK 12 en ZLR Talonhawk blijven buiten de actieve catalogus totdat beschikbaarheid en gegevens bevestigd zijn (W2). Ontbrekende gegevens en afbeeldingen: W3.
 - PWA-Core v1.4.0: gedeelde QR-koppeling zonder PIN of wachtwoord, bestaande v2-codes ondersteund; fysieke acceptatie W4.
-- Historische documentatiepunten W5/W6 en veilige tombstone-opruiming W1 blijven afzonderlijk open.
+- Historische W5/W6 zijn bronmatig gereconcilieerd in CHANGELOG en ROADMAP; veilige tombstone-opruiming W1 en fysieke W4 blijven afzonderlijk open.
 
 ## Synchronisatie instellen
 

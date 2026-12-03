@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Repository ophalen
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Node.js instellen
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -30,3 +32,54 @@ jobs:
         run: node tools/pin.mjs verify
       - name: PWA-Core service-worker-precache valideren
         run: node tools/precache.mjs
+
+  browser:
+    name: Playwright Chromium and WebKit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:f1e7e01021efd65dd1a2c56064be399f3e4de00fd021ac561325f2bfbb2b837a
+    steps:
+      - name: Repository ophalen
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Node.js instellen
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Testdependencies installeren
+        run: npm ci --no-audit --no-fund
+      - name: Onveranderlijke prestatiereferentie ophalen
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: fbab35daeadf8e36c0598dba38a0a60e8c232f2b
+          path: .perf-baseline
+          persist-credentials: false
+      - name: Browserproeven
+        run: npm run test:e2e -- --grep-invert 'WP7.11:' --reporter=list,html
+        env:
+          PLAYWRIGHT_HTML_OPEN: never
+      - name: Functioneel testbewijs bewaren
+        if: always()
+        run: if [ -d test-results ]; then mv test-results functional-test-results; fi
+      - name: Echte upgrade en offline gegevensbehoud
+        if: github.head_ref == 'claude/pwa-improvement-phase-7'
+        run: node tests/demo-update.mjs .perf-baseline
+      - name: Geïsoleerde prestatieproeven
+        run: npm run test:e2e -- --grep 'WP7.11:' --workers=1 --reporter=list,html
+        env:
+          PLAYWRIGHT_HTML_OPEN: never
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report-performance
+      - name: Testbewijs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mw4-playwright-report
+          path: |
+            playwright-report/
+            playwright-report-performance/
+            functional-test-results/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7

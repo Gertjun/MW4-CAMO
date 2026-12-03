@@ -21,6 +21,7 @@ import {
 } from './catalog.js';
 import { renderLoadouts, closeOnLock } from './loadouts.js';
 import { APP } from './config.js';
+import { getMutationTimestamp } from './payload-validation.js';
 
 // 1 = alleen camo-voortgang; 2 = ook loadouts; 3 = ook vastgepinde wapens,
 // prestige- en mastery-camo's.
@@ -332,7 +333,7 @@ function camoRow(ctx, done, weapon, camo) {
 }
 
 /** Kaart die open- en dichtklapt (wapens en de mastery-camo's). */
-function foldCard(openId, cls, headParts, bodyParts) {
+function foldCard(openId, cls, headParts, buildBody) {
   const open = ui.open.has(openId);
   const bodyId = `w-${openId}`;
   const head = h('button', {
@@ -343,10 +344,12 @@ function foldCard(openId, cls, headParts, bodyParts) {
       const nowOpen = ui.open.has(openId);
       head.setAttribute('aria-expanded', String(nowOpen));
       card.classList.toggle('is-open', nowOpen);
-      card.querySelector('.weapon-body').hidden = !nowOpen;
+      const body = card.querySelector('.weapon-body');
+      if (nowOpen && !body.childElementCount) body.append(...buildBody());
+      body.hidden = !nowOpen;
     },
   }, ...headParts);
-  const body = h('div', { class: 'weapon-body', id: bodyId, hidden: !open }, ...bodyParts);
+  const body = h('div', { class: 'weapon-body', id: bodyId, hidden: !open }, ...(open ? buildBody() : []));
   return h('article', { class: `card weapon${open ? ' is-open' : ''} ${cls}`, id: `card-${openId}` }, head, body);
 }
 
@@ -374,7 +377,7 @@ function weaponCard(ctx, done, pinned, weapon) {
 
   const camos = ALL_CAMOS.get(weapon.id);
   const milLeft = camos.filter((c) => c.group === 'military' && !done.has(key(weapon.id, c.id)));
-  const bodyParts = [
+  const buildBody = () => [
     h('div', { class: 'weapon-actions' },
       h('button', {
         class: 'btn btn-ghost btn-small', type: 'button', 'aria-pressed': String(isPinned),
@@ -393,7 +396,7 @@ function weaponCard(ctx, done, pinned, weapon) {
     }),
   ];
 
-  return foldCard(weapon.id, complete ? 'is-complete' : '', headParts, bodyParts);
+  return foldCard(weapon.id, complete ? 'is-complete' : '', headParts, buildBody);
 }
 
 function masteryCard(ctx, done) {
@@ -411,7 +414,7 @@ function masteryCard(ctx, done) {
         ? `Vrij na Harmonic Break op ${LAUNCH_COUNT} wapens (nog ${missing.short})`
         : (next ? [nextSwatch(next), `Volgende: ${next.name}`] : 'Alles vrijgespeeld ✓')),
   ];
-  const bodyParts = MASTERY_MODES.map((m) => h('section', { class: 'camo-group' },
+  const buildBody = () => MASTERY_MODES.map((m) => h('section', { class: 'camo-group' },
     h('div', { class: 'camo-group-head' }, h('h3', {}, m.label)),
     h('ul', { class: 'camo-list' }, MASTERY_CAMOS.filter((c) => c.mode === m.id).map((c) => {
       const isDone = done.has(key(MASTERY_ID, c.id));
@@ -420,10 +423,60 @@ function masteryCard(ctx, done) {
         onChange: (cb) => onMasteryToggle(ctx, done, c, cb),
       });
     }))));
-  return foldCard(MASTERY_ID, `mastery-card${got === MASTERY_CAMOS.length ? ' is-complete' : ''}`, headParts, bodyParts);
+  return foldCard(MASTERY_ID, `mastery-card${got === MASTERY_CAMOS.length ? ' is-complete' : ''}`, headParts, buildBody);
 }
 
-function summary(done) {
+// WP7.10: uitsluitend huidige aangevinkte camo's met een bewaarde datum.
+// Geen historische standen afleiden uit updatedAt of createdAt.
+const HISTORY_KEYS = new Set([
+  ...WEAPONS.flatMap(w => ALL_CAMOS.get(w.id).map(c => key(w.id, c.id))),
+  ...MASTERY_CAMOS.map(c => key(MASTERY_ID, c.id)),
+]);
+function validDoneDate(value, limit) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith('0000') || value > limit) return false;
+  const d = new Date(value + 'T00:00:00Z');
+  return Number.isFinite(d.getTime()) && d.toISOString().slice(0, 10) === value;
+}
+export function completionHistory(records, limit = today()) {
+  const groups = new Map();
+  for (const r of records || []) {
+    if (!HISTORY_KEYS.has(r.id)) continue;
+    const list = groups.get(r.id) || [];
+    list.push(r);
+    groups.set(r.id, list);
+  }
+  let missing = 0, invalid = 0, dated = 0;
+  const byDay = new Map();
+  for (const group of groups.values()) {
+    const active = group.filter(r => !r.deleted && r.done === true);
+    if (!active.length) continue;
+    // Onverwachte dubbele records niet dubbel tellen of een datum kiezen.
+    if (group.length !== 1) { invalid++; continue; }
+    const value = active[0].doneAt;
+    if (value == null || value === '') { missing++; continue; }
+    if (!validDoneDate(value, limit)) { invalid++; continue; }
+    dated++;
+    byDay.set(value, (byDay.get(value) || 0) + 1);
+  }
+  return { dated, missing, invalid, days: [...byDay].sort((a,b) => b[0].localeCompare(a[0])) };
+}
+
+function historyPanel(records) {
+  const stats = completionHistory(records);
+  const number = stats.dated + stats.missing + stats.invalid;
+  const fmt = new Intl.DateTimeFormat('nl-NL', { dateStyle: 'medium', timeZone: 'UTC' });
+  return h('details', { class: 'completion-history', id: 'completion-history' },
+    h('summary', {}, 'Geregistreerde behaalmomenten'),
+    h('p', { class: 'muted history-note' }, 'Alleen momenteel aangevinkte camo’s. Automatisch mee aangevinkte camo’s tellen mee; uitgevinkte camo’s verdwijnen uit dit overzicht. Dit is geen volledige historie of bewijs van de datum waarop je de camo in het spel behaalde.'),
+    h('p', { role: 'status' }, `${stats.dated} van ${number} aangevinkte camo’s met geldige datum`),
+    stats.missing ? h('p', {}, `${stats.missing} zonder datum`) : null,
+    stats.invalid ? h('p', {}, `${stats.invalid} met ongeldige of onzekere datum`) : null,
+    stats.days.length ? h('ul', { class: 'history-days' }, stats.days.map(([day, count]) =>
+      h('li', {}, h('time', { datetime: day }, fmt.format(new Date(day + 'T00:00:00Z'))),
+        h('span', {}, `${count} ${count === 1 ? 'camo' : 'camo’s'}`)))) : h('p', { class: 'muted' }, 'Geen geregistreerde behaalmomenten.'));
+}
+
+function summary(done, records) {
   const total = WEAPONS.length * CAMOS_PER_WEAPON;
   const count = (camoId) => WEAPONS.filter((w) => done.has(key(w.id, camoId))).length;
   const doneTotal = WEAPONS.reduce((n, w) => n + CAMOS.get(w.id).filter((c) => done.has(key(w.id, c.id))).length, 0);
@@ -456,7 +509,8 @@ function summary(done) {
       tile('Platinum', count('platinum'), WEAPONS.length, 'm-plat'),
       tile('Harmonic', hb, WEAPONS.length, 'm-hb'),
       tile('Divergence', div, WEAPONS.length, 'm-div'),
-      tile('Prestige', prestigeTotal, WEAPONS.length * PRESTIGE_CAMOS.length, 'm-pres')));
+      tile('Prestige', prestigeTotal, WEAPONS.length * PRESTIGE_CAMOS.length, 'm-pres')),
+    historyPanel(records));
 }
 
 // ---------- Overzicht: vastgepind, bijna klaar, blokkades, per klasse ----------
@@ -712,7 +766,7 @@ function classCard(done, rerender) {
 
 function controls(ctx, rerender) {
   const chip = (id, label) => h('button', {
-    class: `chip${ui.filter === id ? ' is-active' : ''}`, type: 'button', 'aria-pressed': String(ui.filter === id),
+    id: 'class-filter-' + id, class: `chip${ui.filter === id ? ' is-active' : ''}`, type: 'button', 'aria-pressed': String(ui.filter === id),
     onClick: () => { ui.filter = id; rerender(); },
   }, label);
   const select = (id, options, prop, before) => h('select', {
@@ -724,7 +778,9 @@ function controls(ctx, rerender) {
     h('div', { class: 'sort-lines' },
       h('div', { class: 'sort-line' }, h('label', { for: 'layout' }, 'Weergave'), select('layout', LAYOUTS, 'layout', () => { ui.listScroll = 0; })),
       h('div', { class: 'sort-line' }, h('label', { for: 'group' }, 'Groeperen'), select('group', GROUPINGS, 'group')),
-      h('div', { class: 'sort-line' }, h('label', { for: 'sort' }, 'Sorteren'), select('sort', SORTS, 'sort'))));
+      h('div', { class: 'sort-line' }, h('label', { for: 'sort' }, 'Sorteren'), select('sort', SORTS, 'sort'))),
+    h('button', { id: 'class-filter-reset', class: 'btn btn-ghost btn-small class-filter-reset', type: 'button',
+      disabled: ui.filter === 'all', onClick: () => { ui.filter = 'all'; rerender(); } }, 'Filter wissen'));
 }
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -834,6 +890,7 @@ export const app = {
   screens: VIEWS,
 
   schemaVersion: SCHEMA,
+  getMutationTimestamp,
 
   initialData() {
     return { schema: SCHEMA, progress: [], loadouts: [], pins: [], overviewOrder: null };
@@ -868,6 +925,16 @@ export const app = {
 
   render(root, ctx) {
     const rerender = () => app.render(root, ctx);
+    // Bij opnieuw tekenen na registratie of filterkeuze dezelfde bediening
+    // terugvinden; bestaande IDs blijven onveranderd.
+    const active = document.activeElement;
+    const historyOpen = root.querySelector('#completion-history')?.open || false;
+    const focusId = ui.view === ctx.screen && root.contains(active) ? active.id : '';
+    const restoreFocus = () => {
+      if (!focusId || document.querySelector('dialog[open]')) return;
+      const next = document.getElementById(focusId === 'class-filter-reset' && ui.filter === 'all' ? 'class-filter-all' : focusId);
+      if (next && root.contains(next) && !next.disabled && !next.closest('[hidden]')) next.focus({ preventScroll: true });
+    };
     // De schil regelt de navigatie; ctx.screen is het gekozen scherm.
     go = ctx.go;
     if (ui.view !== ctx.screen) { ui.view = ctx.screen; ui.ovEdit = false; }
@@ -875,15 +942,17 @@ export const app = {
       root.replaceChildren(...renderLoadouts(ctx));
       return;
     }
-    const done = progressIndex(ctx.data);
+    // Eén defensieve snapshot voor de actuele voortgangsweergave.
+    const data = ctx.data;
+    const done = progressIndex(data);
     if (ui.view === 'overview') {
-      const pinned = pinnedSet(ctx.data);
+      const pinned = pinnedSet(data);
       if (ui.ovEdit) {
         root.replaceChildren(orderEditor(ctx, rerender));
         return;
       }
       // Volgorde voor de telefoon: elk blok krijgt zijn plek via --ov-order.
-      const order = ovOrder(ctx.data);
+      const order = ovOrder(data);
       const place = (id, el) => {
         if (!el) return null;
         el.classList.add('ov-movable');
@@ -891,7 +960,7 @@ export const app = {
         return el;
       };
       root.replaceChildren(...[
-        place('summary', summary(done)),
+        place('summary', summary(done, data.progress)),
         // Op de laptop: mastery direct onder de totalen, daaronder drie kolommen
         // (Per klasse | Bijna klaar | Wat houdt je tegen + Vastgepind).
         // Op de telefoon zet de CSS alles in de oude volgorde onder elkaar.
@@ -905,13 +974,18 @@ export const app = {
           ].filter(Boolean))),
         orderButton(rerender),
       ]);
+      if (historyOpen) root.querySelector('#completion-history').open = true;
+      restoreFocus();
       return;
     }
-    const pinned = pinnedSet(ctx.data);
+    const pinned = pinnedSet(data);
     const card = (w) => weaponCard(ctx, done, pinned, w);
 
     let weapons = WEAPONS.filter((w) => ui.filter === 'all' || w.cls === ui.filter);
-    const cnt = (w) => weaponStats(done, w).count;
+    // Sortering/tellers hebben alleen het reguliere aantal nodig, niet de
+    // volgende opdracht of vrijspeeldrempels. Eenmalig per render berekenen.
+    const counts = new Map(weapons.map(w => [w.id, CAMOS.get(w.id).filter(c => done.has(key(w.id, c.id))).length]));
+    const cnt = (w) => counts.get(w.id);
     if (ui.sort === 'name') weapons = [...weapons].sort((a, b) => a.name.localeCompare(b.name, 'nl'));
     if (ui.sort === 'least') weapons = [...weapons].sort((a, b) => cnt(a) - cnt(b) || a.name.localeCompare(b.name, 'nl'));
     if (ui.sort === 'most') weapons = [...weapons].sort((a, b) => cnt(b) - cnt(a) || a.name.localeCompare(b.name, 'nl'));
@@ -949,10 +1023,11 @@ export const app = {
 
     root.replaceChildren(...[
       controls(ctx, rerender),
-      h('p', { class: 'muted shown-count' }, `${weapons.length} van ${WEAPONS.length} wapens`),
+      h('p', { class: 'muted shown-count', role: 'status' }, `${weapons.length} van ${WEAPONS.length} wapens`),
       ...list,
     ].filter(Boolean));
     root.querySelector('.list-card')?.restoreScroll();
+    restoreFocus();
     if (!resizeHooked) { // schaduw rechts opnieuw bepalen na draaien of venster aanpassen
       resizeHooked = true;
       window.addEventListener('resize', () => document.querySelector('.list-card')?.restoreScroll());

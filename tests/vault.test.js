@@ -24,7 +24,7 @@ function withoutSyncState(data) {
 }
 
 test('kluis aanmaken, vergrendelen, ontgrendelen en opslaan', async () => {
-  const initial = { schema: 4, progress: [{ id: 'm4:gold', done: true }], loadouts: [], pins: [], overviewOrder: null };
+  const initial = { schema: 4, progress: [{ id: 'm4:gold', done: true, updatedAt: 100 }], loadouts: [], pins: [], overviewOrder: null };
   await vault.create('een sterke wachtzin van twaalf tekens', initial);
   assert.equal(vault.isUnlocked(), true);
   assert.equal(vault.hasVault(), true);
@@ -36,7 +36,7 @@ test('kluis aanmaken, vergrendelen, ontgrendelen en opslaan', async () => {
   await vault.unlockWithPassword('een sterke wachtzin van twaalf tekens');
   assert.deepEqual(vault.getData(), initial);
 
-  const updated = { ...initial, progress: [{ id: 'm4:gold', done: false }] };
+  const updated = { ...initial, progress: [{ id: 'm4:gold', done: false, updatedAt: 200 }] };
   await vault.setData(updated);
   await vault.flush();
   vault.lock();
@@ -47,7 +47,7 @@ test('kluis aanmaken, vergrendelen, ontgrendelen en opslaan', async () => {
 
 
 const phase2Password = 'een sterke wachtzin van twaalf tekens';
-const phase2InitialData = () => ({ schema: 4, progress: [{ id: 'm4:gold', done: true }], loadouts: [], pins: [], overviewOrder: null });
+const phase2InitialData = () => ({ schema: 4, progress: [{ id: 'm4:gold', done: true, updatedAt: 100 }], loadouts: [], pins: [], overviewOrder: null });
 
 test('wachtwoord wijzigen behoudt datasleutel en gegevens; alleen het nieuwe wachtwoord werkt', async () => {
   await vault.reset();
@@ -87,7 +87,7 @@ test('back-up terugzetten herstelt de oudere gegevens en markeert synchronisatie
   const initial = phase2InitialData();
   await vault.create(phase2Password, initial);
   const backup = structuredClone(vault.getEnvelope());
-  const newer = { ...initial, progress: [{ id: 'm4:gold', done: false }, { id: 'm4:platinum', done: true }] };
+  const newer = { ...initial, progress: [{ id: 'm4:gold', done: false, updatedAt: 200 }, { id: 'm4:platinum', done: true, updatedAt: 200 }] };
   await vault.setData(newer);
   assert.notDeepEqual(vault.getData(), initial);
 
@@ -105,7 +105,7 @@ test('back-up met verkeerd wachtwoord wordt geweigerd zonder lokale gegevens te 
   const initial = phase2InitialData();
   await vault.create(phase2Password, initial);
   const backup = structuredClone(vault.getEnvelope());
-  const current = { ...initial, progress: [{ id: 'm4:gold', done: false }] };
+  const current = { ...initial, progress: [{ id: 'm4:gold', done: false, updatedAt: 200 }] };
   await vault.setData(current);
   const before = structuredClone(vault.getEnvelope());
   const syncBefore = vault.getSyncMeta();
@@ -122,7 +122,7 @@ test('back-up van een andere kluis vervangt ook de lokale datasleutel', async ()
   const backup = structuredClone(vault.getEnvelope());
 
   await vault.reset();
-  const currentData = { ...phase2InitialData(), progress: [{ id: 'ander-wapen', done: true }] };
+  const currentData = { ...phase2InitialData(), progress: [{ id: 'ander-wapen', done: true, updatedAt: 300 }] };
   await vault.create(phase2Password, currentData);
   const result = await vault.restoreBackup(backup, phase2Password);
 
