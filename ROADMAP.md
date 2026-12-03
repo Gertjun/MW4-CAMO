@@ -9,8 +9,8 @@ Elk punt heeft een vast W-nummer dat nooit opnieuw wordt gebruikt (tot 20 novemb
 
 ## Eerst
 - W4 **QR-koppeling praktisch testen** — Na PR #10 (PAIR-2) en #11 (QR-code en pincode apart) opnieuw een nieuw apparaat koppelen tussen laptop en iPhone.
-- W5 **Changelog aanvullen voor 1.33.1** — PWA-Core v1.3.0 en de QR-koppeling via PAIR-2 staan nog niet in de changelog.
-- W6 **Nieuwe versie voor PR #11** — De aparte weergave van QR-code en pincode is na 1.33.1 gemerged zonder nieuw versienummer; geïnstalleerde apps halen hem daardoor misschien niet op. `version` in `js/config.js` en `VERSION` in `sw.js` ophogen.
+- W5 **Historische changelog 1.33.1** — bron en merge PR #10 geverifieerd; changelog aangevuld.
+- W6 **Versie voor PR #11** — PR #11 behield destijds 1.33.1; latere 1.34.0/Core 1.4.0 verving koppelprotocol, 1.35.0 config/worker verhoogd. Geen extra historische release nodig; fysieke W4 blijft afzonderlijk.
 
 ## Seizoensgegevens
 - W8 **In-game verificatie** — Zie de resterende controlelijst in [CAMO-AUDIT.md](docs/CAMO-AUDIT.md). Geen nieuwe automatische audit vereist. Verifieer bronconflicten en ontbrekende onafhankelijke bevestiging; bestaande waarden behouden tot bewijs.

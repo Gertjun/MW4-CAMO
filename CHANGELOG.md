@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.36.0 – ontwikkelkandidaat (niet gepubliceerd)
+
+- Core 1.6.0; schema 4 en catalogus behouden. Uitgestelde detailopbouw, app-payloadvalidator, thema/privacy/grafiek- en syncdetails. D1 prestatiebeoordeling geaccepteerd.
+- [CI #131](https://github.com/Gertjun/MW4-CAMO/actions/runs/47181490832) op 381505901358665952200998a28b41511cf9dc40: 82 Node, 12 functioneel, 2 vergelijkend, echte upgrade en offline gegevensbehoud groen. Geen fysieke acceptatie of publicatie.
+
 ## 1.35.0 – 2026-11-29
 
 - Warzone-alternatieven toegevoegd voor alle 105 Special- en 105 Completionist-camo’s van 35 wapens, op basis van [CODMunity](https://codmunity.gg/camo-tracker/wz-mw4).
@@ -42,6 +47,11 @@
 - PWA-Core v1.4.0: QR-koppeling en tekstcode zonder PIN of kluiswachtwoord. Deel deze volledige toegang uitsluitend met je eigen apparaat (Core D25). Legacy v2 blijft ondersteund.
 - App-eigen QR-adapter, schermen en dubbele QR-generator vervangen door de gedeelde Core-interface.
 - Bestaande kluis, voortgang, opslagprefix, datapad en passkeys behouden; release-pin en precache bijgewerkt.
+
+## 1.33.1 – 2026-11-18 (historische bronregistratie)
+
+- Core 1.3.0 / PAIR-2 geïntegreerd in [PR #10](https://github.com/Gertjun/MW4-CAMO/pull/10), mergecommit 0f73b8f4e08865f69c1543fa9918f690661d6118; config/worker 1.33.1 en Core-manifest 1.3.0 op fd47638355d975d85dfc376b07810b4b0e4b2a63.
+- [PR #11](https://github.com/Gertjun/MW4-CAMO/pull/11) op 19 november (c728165f380bb527bc49d0038bc70d14589e1f75) scheidde QR-code en PIN; toen geen appversieverhoging. Latere 1.34.0/Core 1.4.0 verving het koppelprotocol, versie 1.35.0 heeft aantoonbaar verhoogde config en worker. Geen aparte historische release of fysieke QR-acceptatie voor PR #11 claimen.
 
 ## 1.33.0 – 2026-11-18
 

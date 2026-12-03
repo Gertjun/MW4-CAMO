@@ -29,13 +29,13 @@ Momentopname, wordt niet bijgewerkt: `docs/FASE-1-AANBEVELINGEN.md`.
 
 ## Stand
 
-Bijgewerkt: 3 december 2026 · gepubliceerd 1.35.0/Core 1.4.0, ontwikkelkandidaat 1.36.0/Core 1.6.0 in [PR #30](https://github.com/Gertjun/MW4-CAMO/pull/30). [CI #129](https://github.com/Gertjun/MW4-CAMO/actions/runs/47159845789) op 14324288beef87738b99c602565c1d0a15b0c94e: 82/82 Node, 12/12 functionele en 2/2 vergelijkende browserproeven, pin/precache groen. D1: prestatieafwijkingen inclusief beperkingen geaccepteerd. Schema 4, catalogus en opslagidentiteit ongewijzigd. Aanvullende echte upgradeproef nog te valideren. Praktijkgebruik na publicatie; zie [fase 7](docs/PWA-FASE-7.md).
+Bijgewerkt: 3 december 2026 · gepubliceerd 1.35.0/Core 1.4.0, ontwikkelkandidaat 1.36.0/Core 1.6.0 in [PR #30](https://github.com/Gertjun/MW4-CAMO/pull/30). [CI #129](https://github.com/Gertjun/MW4-CAMO/actions/runs/47159845789) op 14324288beef87738b99c602565c1d0a15b0c94e: 82/82 Node, 12/12 functionele en 2/2 vergelijkende browserproeven, pin/precache groen. D1: prestatieafwijkingen inclusief beperkingen geaccepteerd. Schema 4, catalogus en opslagidentiteit ongewijzigd. Aanvullende echte upgradeproef [#131](https://github.com/Gertjun/MW4-CAMO/actions/runs/47181490832) op 381505901358665952200998a28b41511cf9dc40 groen (12 functioneel, 2 vergelijkend). Praktijkgebruik na publicatie; zie [fase 7](docs/PWA-FASE-7.md).
 
 - Eenmalige automatische camo-audit W7 afgerond: 24 cataloguscorrecties, Mastery/Prestige-aanpassingen en 210 Warzone-alternatieven voor 35 wapens. Zie [auditrapport](docs/CAMO-AUDIT.md).
 - Tests en Pages-deployment groen op `30d6baa` ([Tests](https://github.com/Gertjun/MW4-CAMO/actions/runs/46299255365), [Pages](https://github.com/Gertjun/MW4-CAMO/actions/runs/46299255228)). Alle zes fysieke iPhone-praktijktests door gebruiker bevestigd; inhoudelijke bronconflicten staan in W8; geen claim van volledige in-game verificatie.
 - JAK 12 en ZLR Talonhawk blijven buiten de actieve catalogus totdat beschikbaarheid en gegevens bevestigd zijn (W2). Ontbrekende gegevens en afbeeldingen: W3.
 - PWA-Core v1.4.0: gedeelde QR-koppeling zonder PIN of wachtwoord, bestaande v2-codes ondersteund; fysieke acceptatie W4.
-- Historische documentatiepunten W5/W6 en veilige tombstone-opruiming W1 blijven afzonderlijk open.
+- Historische W5/W6 zijn bronmatig gereconcilieerd in CHANGELOG en ROADMAP; veilige tombstone-opruiming W1 en fysieke W4 blijven afzonderlijk open.
 
 ## Synchronisatie instellen
 
