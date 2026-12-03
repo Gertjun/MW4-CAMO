@@ -27,6 +27,7 @@ test.use({ serviceWorkers: 'allow' });
 
 test('WP7.8: echte cacheherstart met camodetails, loadout en lokale voortgang', async ({ page, context, browserName }) => {
   test.setTimeout(120000);
+  page.setDefaultTimeout(10000);
   const dir = await mkdtemp(join(process.cwd(), '.offline-fixture-'));
   let fixture;
   const password = 'synthetisch-testwachtwoord-2026';
@@ -66,7 +67,12 @@ test('WP7.8: echte cacheherstart met camodetails, loadout en lokale voortgang', 
     await page.getByRole('button',{name:'+ Nieuwe loadout',exact:true}).click();
     const editor = page.getByRole('dialog',{name:'Nieuwe loadout',exact:true});
     await editor.getByLabel('Naam',{exact:true}).fill('Synthetische offline loadout');
-    await editor.getByRole('group',{name:'Primair wapen',exact:true}).getByLabel('Wapen',{exact:true}).selectOption('han-86');
+    const primary = editor.getByRole('combobox',{name:'Primair wapen',exact:true});
+    const secondary = editor.getByRole('combobox',{name:'Secundair wapen',exact:true});
+    await expect(primary).toBeVisible();
+    await expect(secondary).toHaveValue('');
+    await primary.selectOption('han-86');
+    await expect(primary).toHaveValue('han-86');
     await editor.getByLabel('Notitie',{exact:true}).fill('Synthetische offline notitie');
     await editor.getByRole('button',{name:'Opslaan',exact:true}).click();
     await expect(page.getByRole('heading',{name:'Synthetische offline loadout',exact:true})).toBeVisible();
@@ -116,9 +122,13 @@ test('WP7.8: echte cacheherstart met camodetails, loadout en lokale voortgang', 
     await nav('Loadouts').click();
     await expect(page.getByText('Offline gewijzigd',{exact:true})).toBeVisible();
   } finally {
-    await context.setOffline(false);
-    await page.close();
-    await fixture?.stop();
-    await rm(dir,{recursive:true,force:true});
+    // Playwright ruimt de eigen testcontext op. Een al gesloten browser
+    // mag een oorspronkelijke timeout niet maskeren.
+    try {
+      if (!page.isClosed()) await page.close();
+    } finally {
+      try { await fixture?.stop(); }
+      finally { await rm(dir,{recursive:true,force:true}); }
+    }
   }
 });
