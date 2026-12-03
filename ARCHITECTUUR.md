@@ -25,7 +25,7 @@ js/core/qrcode.js      Gedeelde QR-generator (Core)
 js/core/                Gedeelde kern PWA-Core (niet aanpassen, zie hieronder)
 icons/                  App-iconen
 img/                    Logo, camo- en wapenafbeeldingen (.webp)
-tests/                  Automatische tests (node --test)
+tests/                  Automatische tests (node --test en Playwright Chromium/WebKit)
 tools/pin.mjs           Controleert de PWA-Core-pin
 tools/precache.mjs      Controleert dat alle kernbestanden in PRECACHE staan
 core-manifest.json      Lijst en controlegetallen van de kernbestanden
@@ -154,3 +154,7 @@ De catalogus levert optioneel `wz` naast `mp` en `dmz` voor dezelfde wapencamo. 
 Afgeleid van uitsluitend huidige actieve bekende progress-records met `done === true` en geldige `doneAt` (lokale kalenderdatum; toekomstige en onzekere datums apart). Geen extra opslag, geen cumulatieve historische reeks, geen terugrekenen uit mutatietijd. Automatisch mee aangevinkte camo’s tellen mee. Uitvinken verwijdert de registratie uit dit overzicht, niet het onderliggende record. Compact ingeklapt onderdeel van de bestaande totale voortgang.
 
 Appvalidator (EA-06) via APP.validatePayload, structureel en compatibel met oude voortgangsrecords. Mutatietijd uit voortgang/pins/loadouts/overzichtsvolgorde; één defensieve snapshot per render. Catalogus, vrijspeelregels en doneAt-contract ongewijzigd.
+
+## Ontwikkelkandidaat 1.36.0 (Core 1.6.0)
+
+Schema 4 en catalogus behouden. Detail-DOM wordt pas bij uitklappen opgebouwd; raster en lijst behouden dezelfde registratieregels. Functionele Chromium/WebKit-proeven, vergelijkende prestaties en echte cacheherstart op #129; aanvullende upgradeproef in `tests/demo-update.mjs` nog te valideren. Geen fysieke acceptatieclaim.
