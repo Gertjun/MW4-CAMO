@@ -9,8 +9,14 @@ test('WP7.11: vergelijk dezelfde catalogus, lege en volle synthetische voortgang
     const url=base+'perf-fixture.html';
     const html='<!doctype html><html lang="nl"><meta charset="utf-8"><link rel="stylesheet" href="'+base+'css/base.css"><link rel="stylesheet" href="'+base+'css/app.css"><body><main id="app-root" class="app-root"></main></body></html>';
     await page.route('**'+url, route=>route.fulfill({contentType:'text/html',body:html}));
-    let requests=0;
-    const count = req => { if(req.url().startsWith('http://127.0.0.1:4173/')) requests++; };
+    const requestPaths=[];
+    const count = req => {
+      const url = new URL(req.url());
+      if (url.origin === 'http://127.0.0.1:4173') {
+        // Normaliseer alleen de vaste baseline-prefix, behoud resourcepad en type.
+        requestPaths.push({path:url.pathname.replace(/^\/.perf-baseline\//,'/'),type:req.resourceType()});
+      }
+    };
     page.on('request',count);
     try {
       await page.goto(url,{waitUntil:'load'});
@@ -51,7 +57,7 @@ test('WP7.11: vergelijk dezelfde catalogus, lege en volle synthetische voortgang
         return {importMs,overviewMs,gridMs,warmMs,detailMs,filterMs,listMs,loadoutMs,gridNodes,cards,detailChecks,filtered,listRows,loadouts,total,records:data.progress.length};
       },{base,populated});
       await page.evaluate(async()=>{ await Promise.all([...document.images].filter(i=>i.loading!=='lazy').map(i=>i.decode().catch(()=>{}))); });
-      return {...result,requests};
+      return {...result,requests:requestPaths.length,requestPaths};
     } finally {page.off('request',count);await page.unroute('**'+url);}
   };
   const all=[];
@@ -67,7 +73,15 @@ test('WP7.11: vergelijk dezelfde catalogus, lege en volle synthetische voortgang
       }
     }
     const a=results.baseline[0], b=results.candidate[0];
-    for(const k of ['total','cards','detailChecks','filtered','listRows','loadouts','records'])expect(b[k],k).toBe(a[k]);
+    for(const sample of [...results.baseline,...results.candidate]){
+      for(const k of ['total','cards','detailChecks','filtered','listRows','loadouts','records'])expect(sample[k],k).toBe(a[k]);
+    }
+    const pathCounts = rows => Object.fromEntries([...new Set(rows.flatMap(r=>r.requestPaths.map(p=>p.type+' '+p.path)))].sort().map(key=>{
+      const counts=rows.map(r=>r.requestPaths.filter(p=>p.type+' '+p.path===key).length).sort((a,b)=>a-b);
+      return [key,{min:counts[0],median:counts[2],max:counts[4]}];
+    }));
+    const baselinePaths=pathCounts(results.baseline),candidatePaths=pathCounts(results.candidate);
+    const requestDiff=[...new Set([...Object.keys(baselinePaths),...Object.keys(candidatePaths)])].filter(k=>(baselinePaths[k]?.median||0)!==(candidatePaths[k]?.median||0)).map(k=>({resource:k,baseline:baselinePaths[k]?.median||0,candidate:candidatePaths[k]?.median||0}));
     const summary={};
     for(const variant of ['baseline','candidate']){
       summary[variant]={};
@@ -77,7 +91,7 @@ test('WP7.11: vergelijk dezelfde catalogus, lege en volle synthetische voortgang
       }
     }
     const reviewRequired=Object.keys(summary.baseline).filter(k=>(k.endsWith('Ms') && summary.candidate[k].median>summary.baseline[k].median*1.1)||(k==='requests'&&summary.candidate[k].median>summary.baseline[k].median));
-    all.push({populated,summary,reviewRequired,raw:results});
+    all.push({populated,summary,reviewRequired,requestDiff,raw:results});
   }
   console.log('WP7.11 PERF '+JSON.stringify({browser:testInfo.project.name,results:all.map(({raw,...r})=>r)}));
   await testInfo.attach('performance-evidence',{body:JSON.stringify(all,null,2),contentType:'application/json'});
