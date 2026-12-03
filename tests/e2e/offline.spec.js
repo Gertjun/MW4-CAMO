@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { mkdtemp, cp, rm, readFile } from 'node:fs/promises';
+import { mkdtemp, cp, rm, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve, sep, extname } from 'node:path';
 import { createServer } from 'node:http';
 
@@ -37,6 +37,7 @@ test('WP7.8: echte cacheherstart met camodetails, loadout en lokale voortgang', 
     for (const name of ['index.html','manifest.webmanifest','core-manifest.json','pwa-core.lock.json','sw.js','css','icons','js','img']) {
       await cp(join(process.cwd(),name),join(dir,name),{recursive:true});
     }
+    await writeFile(join(dir,'test-install.html'),'<!doctype html><title>Synthetische installatie</title>');
     fixture = await fixtureServer(dir);
     await context.route('**/*', route => {
       const url = new URL(route.request().url());
@@ -48,6 +49,14 @@ test('WP7.8: echte cacheherstart met camodetails, loadout en lokale voortgang', 
         Object.defineProperty(navigator,'onLine',{configurable:true,get:()=>false});
       }
     },{browserName});
+    // Stabilise first installation before running the shared shell, as in the
+    // real upgrade test; no synthetic banner dismissal or forced click.
+    await page.goto(fixture.url+'test-install.html');
+    await page.evaluate(async()=>{await navigator.serviceWorker.register('./sw.js');});
+    await expect.poll(()=>page.evaluate(async()=>{
+      const reg=await navigator.serviceWorker.getRegistration();
+      return Boolean(reg?.active?.state==='activated' && navigator.serviceWorker.controller && !reg.installing && !reg.waiting);
+    }),{timeout:30000}).toBe(true);
     await page.goto(fixture.url);
     // A missing precache asset prevents installation; fail with a bounded assertion.
     await expect.poll(() => page.evaluate(async () => {
