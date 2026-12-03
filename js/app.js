@@ -423,7 +423,57 @@ function masteryCard(ctx, done) {
   return foldCard(MASTERY_ID, `mastery-card${got === MASTERY_CAMOS.length ? ' is-complete' : ''}`, headParts, bodyParts);
 }
 
-function summary(done) {
+// WP7.10: uitsluitend huidige aangevinkte camo's met een bewaarde datum.
+// Geen historische standen afleiden uit updatedAt of createdAt.
+const HISTORY_KEYS = new Set([
+  ...WEAPONS.flatMap(w => ALL_CAMOS.get(w.id).map(c => key(w.id, c.id))),
+  ...MASTERY_CAMOS.map(c => key(MASTERY_ID, c.id)),
+]);
+function validDoneDate(value, limit) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith('0000') || value > limit) return false;
+  const d = new Date(value + 'T00:00:00Z');
+  return Number.isFinite(d.getTime()) && d.toISOString().slice(0, 10) === value;
+}
+export function completionHistory(records, limit = today()) {
+  const groups = new Map();
+  for (const r of records || []) {
+    if (!HISTORY_KEYS.has(r.id)) continue;
+    const list = groups.get(r.id) || [];
+    list.push(r);
+    groups.set(r.id, list);
+  }
+  let missing = 0, invalid = 0, dated = 0;
+  const byDay = new Map();
+  for (const group of groups.values()) {
+    const active = group.filter(r => !r.deleted && r.done === true);
+    if (!active.length) continue;
+    // Onverwachte dubbele records niet dubbel tellen of een datum kiezen.
+    if (group.length !== 1) { invalid++; continue; }
+    const value = active[0].doneAt;
+    if (value == null || value === '') { missing++; continue; }
+    if (!validDoneDate(value, limit)) { invalid++; continue; }
+    dated++;
+    byDay.set(value, (byDay.get(value) || 0) + 1);
+  }
+  return { dated, missing, invalid, days: [...byDay].sort((a,b) => b[0].localeCompare(a[0])) };
+}
+
+function historyPanel(records) {
+  const stats = completionHistory(records);
+  const number = stats.dated + stats.missing + stats.invalid;
+  const fmt = new Intl.DateTimeFormat('nl-NL', { dateStyle: 'medium', timeZone: 'UTC' });
+  return h('details', { class: 'completion-history', id: 'completion-history' },
+    h('summary', {}, 'Geregistreerde behaalmomenten'),
+    h('p', { class: 'muted history-note' }, 'Alleen momenteel aangevinkte camo’s. Automatisch mee aangevinkte camo’s tellen mee; uitgevinkte camo’s verdwijnen uit dit overzicht. Dit is geen volledige historie of bewijs van de datum waarop je de camo in het spel behaalde.'),
+    h('p', { role: 'status' }, `${stats.dated} van ${number} aangevinkte camo’s met geldige datum`),
+    stats.missing ? h('p', {}, `${stats.missing} zonder datum`) : null,
+    stats.invalid ? h('p', {}, `${stats.invalid} met ongeldige of onzekere datum`) : null,
+    stats.days.length ? h('ul', { class: 'history-days' }, stats.days.map(([day, count]) =>
+      h('li', {}, h('time', { datetime: day }, fmt.format(new Date(day + 'T00:00:00Z'))),
+        h('span', {}, `${count} ${count === 1 ? 'camo' : 'camo’s'}`)))) : h('p', { class: 'muted' }, 'Geen geregistreerde behaalmomenten.'));
+}
+
+function summary(done, records) {
   const total = WEAPONS.length * CAMOS_PER_WEAPON;
   const count = (camoId) => WEAPONS.filter((w) => done.has(key(w.id, camoId))).length;
   const doneTotal = WEAPONS.reduce((n, w) => n + CAMOS.get(w.id).filter((c) => done.has(key(w.id, c.id))).length, 0);
@@ -456,7 +506,8 @@ function summary(done) {
       tile('Platinum', count('platinum'), WEAPONS.length, 'm-plat'),
       tile('Harmonic', hb, WEAPONS.length, 'm-hb'),
       tile('Divergence', div, WEAPONS.length, 'm-div'),
-      tile('Prestige', prestigeTotal, WEAPONS.length * PRESTIGE_CAMOS.length, 'm-pres')));
+      tile('Prestige', prestigeTotal, WEAPONS.length * PRESTIGE_CAMOS.length, 'm-pres')),
+    historyPanel(records));
 }
 
 // ---------- Overzicht: vastgepind, bijna klaar, blokkades, per klasse ----------
@@ -873,6 +924,7 @@ export const app = {
     // Bij opnieuw tekenen na registratie of filterkeuze dezelfde bediening
     // terugvinden; bestaande IDs blijven onveranderd.
     const active = document.activeElement;
+    const historyOpen = root.querySelector('#completion-history')?.open || false;
     const focusId = ui.view === ctx.screen && root.contains(active) ? active.id : '';
     const restoreFocus = () => {
       if (!focusId || document.querySelector('dialog[open]')) return;
@@ -902,7 +954,7 @@ export const app = {
         return el;
       };
       root.replaceChildren(...[
-        place('summary', summary(done)),
+        place('summary', summary(done, ctx.data.progress)),
         // Op de laptop: mastery direct onder de totalen, daaronder drie kolommen
         // (Per klasse | Bijna klaar | Wat houdt je tegen + Vastgepind).
         // Op de telefoon zet de CSS alles in de oude volgorde onder elkaar.
@@ -916,6 +968,7 @@ export const app = {
           ].filter(Boolean))),
         orderButton(rerender),
       ]);
+      if (historyOpen) root.querySelector('#completion-history').open = true;
       restoreFocus();
       return;
     }

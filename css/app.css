@@ -504,3 +504,13 @@ tbody tr + tr > * { border-top: 1px solid var(--border); }
 .class-filter-reset { min-height: var(--tap); justify-self: end; }
 .camo input[type=checkbox]:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
 .class-filter-reset:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+/* WP7.10: compact, standaard ingeklapt; geen extra gesynchroniseerde voorkeur. */
+.completion-history { border-top: 1px solid var(--border); margin-top: 12px; padding-top: 4px; }
+.completion-history summary { min-height: var(--tap); display: list-item; padding: 12px 0; cursor: pointer; font-weight: 600; }
+.completion-history summary:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.completion-history p { font-size: .875rem; margin: 6px 0; overflow-wrap: anywhere; }
+.history-days { list-style: none; padding: 0; margin: 8px 0 0; }
+.history-days li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-top: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+/* Vergrendelde opdrachten blijven leesbaar; sloticoon en status blijven zichtbaar. */
+.camo.is-locked { opacity: 1; }

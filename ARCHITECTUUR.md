@@ -35,7 +35,7 @@ docs/                   Momentopnames, worden niet bijgewerkt
 
 ## Aansluiting op PWA-Core
 
-- De kern (`Gertjun/PWA-Core`) regelt kluis, versleuteling, synchronisatie, vergrendeling, Face ID/passkey, koppelen, navigatie en Instellingen. De app pint een vaste release in `pwa-core.lock.json` (nu v1.3.0).
+- De kern (`Gertjun/PWA-Core`) regelt kluis, versleuteling, synchronisatie, vergrendeling, Face ID/passkey, koppelen, navigatie en Instellingen. De app pint een vaste release in `pwa-core.lock.json` (nu v1.4.0).
 - **Bestanden in `core-manifest.json` pas je hier niet aan** (`js/core/*` en `css/base.css`). Een fix daarin hoort in PWA-Core; daarna komt hij via een aparte distributie-PR naar deze app. `node tools/pin.mjs verify` controleert dat de bestanden exact gelijk zijn aan de pin.
 - De app levert één object `app` (in `js/app.js`) aan de schil (`js/core/shell.js`):
   - `screens`: de schermen Overzicht, Camo's en Loadouts (Instellingen voegt de kern zelf toe). De schil tekent de tabbalk onderin (iPhone) en de inklapbare zijbalk links (laptop).
@@ -149,3 +149,6 @@ Service workers en Web Crypto werken alleen via `https://` of `localhost`. GitHu
 ### Warzone-opdrachten
 
 De catalogus levert optioneel `wz` naast `mp` en `dmz` voor dezelfde wapencamo. Dit zijn alternatieve opdrachten, geen nieuwe voortgangsrecords. De detailregel en tabeltooltip tonen Warzone; compacte overzichten houden MP vooraan.
+
+### Geregistreerde behaalmomenten (WP7.10)
+Afgeleid van uitsluitend huidige actieve bekende progress-records met `done === true` en geldige `doneAt` (lokale kalenderdatum; toekomstige en onzekere datums apart). Geen extra opslag, geen cumulatieve historische reeks, geen terugrekenen uit mutatietijd. Automatisch mee aangevinkte camo’s tellen mee. Uitvinken verwijdert de registratie uit dit overzicht, niet het onderliggende record. Compact ingeklapt onderdeel van de bestaande totale voortgang.

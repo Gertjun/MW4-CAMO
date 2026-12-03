@@ -44,6 +44,10 @@ test('WP7.5/9: registratie, blokkade en terugdraaien blijven equivalent na herop
   await expect(card.getByRole('button', { name: '📌 Losmaken', exact: true })).toBeVisible();
   await nav(page, 'Overzicht').click();
   await expect(page.getByRole('progressbar', { name: 'Totale voortgang', exact: true })).toHaveAttribute('aria-valuenow', '2');
+  await page.getByText('Geregistreerde behaalmomenten', { exact: true }).click();
+  await expect(page.locator('#completion-history').getByRole('status')).toHaveText('2 van 2 aangevinkte camo’s met geldige datum');
+  await expect(page.locator('#completion-history .history-days li')).toHaveCount(1);
+  await expect(page.locator('#completion-history .history-days li')).toContainText('2 camo’s');
   await page.getByRole('button', { name: 'Vergrendelen', exact: true }).click();
   await expect(page.locator('#screen-lock')).toBeVisible();
   await page.reload();
