@@ -4,6 +4,7 @@
 
 - Core 1.6.0; schema 4 en catalogus behouden. Uitgestelde detailopbouw, app-payloadvalidator, thema/privacy/grafiek- en syncdetails. D1 prestatiebeoordeling geaccepteerd.
 - [CI #131](https://github.com/Gertjun/MW4-CAMO/actions/runs/47181490832) op 381505901358665952200998a28b41511cf9dc40: 82 Node, 12 functioneel, 2 vergelijkend, echte upgrade en offline gegevensbehoud groen. Geen fysieke acceptatie of publicatie.
+- Updatebanner in normale documentflow, vergrendelknop bereikbaar op kleine schermen; vastgepinde testafhankelijkheden. Technisch gevalideerde broncommit `57647ce2a91661ab151287f046714a3e7fc3a9db`: [CI #134](https://github.com/Gertjun/MW4-CAMO/actions/runs/47203065992) groen (82/82 Node, 14/14 functionele browserproeven zonder retry en 2/2 vergelijkende proeven, echte upgrade/offline heropening, pin/precache). [Portfolio-compatibiliteit #3](https://github.com/Gertjun/PWA-Core/actions/runs/47211374216) geslaagd op dezelfde broncommit. Geen fysieke acceptatie of publicatie.
 
 ## 1.35.0 – 2026-11-29
 

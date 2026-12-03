@@ -59,3 +59,7 @@ CI #130 op 11a199d6be96dfe2fc9a5787860d1a8e7dbc0e01: 82/82 Node en 12/12 functio
 ## WP7.12 technische eindcontrole
 
 #131 op 381505901358665952200998a28b41511cf9dc40 volledig groen, inclusief echte upgrade 1.35.0→1.36.0, beide browserprofielen, offline en gegevensintegriteit. W5/W6 historische bronregistratie PR #10/#11, versie- en manifestcontrole en latere 1.35.0 bronverhoging; geen retrospectieve deploymentclaim. W4 fysiek na publicatie, D1 van toepassing. Deze documentatiecommit wijzigt uitsluitend Markdown; runtime en tests byte-identiek aan bewezen head. Technische apppoort onderbouwd; formele faseacceptatie, integrale portfolio-poorten en T6/publicatie afzonderlijk open.
+
+## Actuele technische bewijsstand (3 december 2026)
+
+Technisch gevalideerde broncommit `57647ce2a91661ab151287f046714a3e7fc3a9db`: [CI #134](https://github.com/Gertjun/MW4-CAMO/actions/runs/47203065992) groen (82/82 Node, 14/14 functionele browserproeven zonder retry en 2/2 vergelijkende proeven, echte upgrade/offline heropening, pin/precache). [Portfolio-compatibiliteit #3](https://github.com/Gertjun/PWA-Core/actions/runs/47211374216) geslaagd op dezelfde broncommit. Schema 4, catalogus en opslagidentiteit ongewijzigd. De updatebanner overlapt de vergrendelknop niet meer; Chromium/WebKit-proeven bij drie schermbreedtes groen. D1 inclusief gedocumenteerde beperkingen blijft van kracht. Fysieke T5 na publicatie, T6 na expliciet releaseakkoord. Deze registratie vervangt uitsluitend eerdere actuele statusregels, niet de historische bewijsregels.
