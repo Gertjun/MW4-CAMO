@@ -499,3 +499,8 @@ tbody tr + tr > * { border-top: 1px solid var(--border); }
   background: #fff;
   image-rendering: pixelated;
 }
+
+/* WP7.4/6: bediening en focus bij reflow, zonder wijziging van de camoregels. */
+.class-filter-reset { min-height: var(--tap); justify-self: end; }
+.camo input[type=checkbox]:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+.class-filter-reset:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }

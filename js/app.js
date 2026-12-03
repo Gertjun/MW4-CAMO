@@ -712,7 +712,7 @@ function classCard(done, rerender) {
 
 function controls(ctx, rerender) {
   const chip = (id, label) => h('button', {
-    class: `chip${ui.filter === id ? ' is-active' : ''}`, type: 'button', 'aria-pressed': String(ui.filter === id),
+    id: 'class-filter-' + id, class: `chip${ui.filter === id ? ' is-active' : ''}`, type: 'button', 'aria-pressed': String(ui.filter === id),
     onClick: () => { ui.filter = id; rerender(); },
   }, label);
   const select = (id, options, prop, before) => h('select', {
@@ -724,7 +724,9 @@ function controls(ctx, rerender) {
     h('div', { class: 'sort-lines' },
       h('div', { class: 'sort-line' }, h('label', { for: 'layout' }, 'Weergave'), select('layout', LAYOUTS, 'layout', () => { ui.listScroll = 0; })),
       h('div', { class: 'sort-line' }, h('label', { for: 'group' }, 'Groeperen'), select('group', GROUPINGS, 'group')),
-      h('div', { class: 'sort-line' }, h('label', { for: 'sort' }, 'Sorteren'), select('sort', SORTS, 'sort'))));
+      h('div', { class: 'sort-line' }, h('label', { for: 'sort' }, 'Sorteren'), select('sort', SORTS, 'sort'))),
+    h('button', { id: 'class-filter-reset', class: 'btn btn-ghost btn-small class-filter-reset', type: 'button',
+      disabled: ui.filter === 'all', onClick: () => { ui.filter = 'all'; rerender(); } }, 'Filter wissen'));
 }
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -868,6 +870,15 @@ export const app = {
 
   render(root, ctx) {
     const rerender = () => app.render(root, ctx);
+    // Bij opnieuw tekenen na registratie of filterkeuze dezelfde bediening
+    // terugvinden; bestaande IDs blijven onveranderd.
+    const active = document.activeElement;
+    const focusId = ui.view === ctx.screen && root.contains(active) ? active.id : '';
+    const restoreFocus = () => {
+      if (!focusId || document.querySelector('dialog[open]')) return;
+      const next = document.getElementById(focusId === 'class-filter-reset' && ui.filter === 'all' ? 'class-filter-all' : focusId);
+      if (next && root.contains(next) && !next.disabled && !next.closest('[hidden]')) next.focus({ preventScroll: true });
+    };
     // De schil regelt de navigatie; ctx.screen is het gekozen scherm.
     go = ctx.go;
     if (ui.view !== ctx.screen) { ui.view = ctx.screen; ui.ovEdit = false; }
@@ -905,6 +916,7 @@ export const app = {
           ].filter(Boolean))),
         orderButton(rerender),
       ]);
+      restoreFocus();
       return;
     }
     const pinned = pinnedSet(ctx.data);
@@ -949,10 +961,11 @@ export const app = {
 
     root.replaceChildren(...[
       controls(ctx, rerender),
-      h('p', { class: 'muted shown-count' }, `${weapons.length} van ${WEAPONS.length} wapens`),
+      h('p', { class: 'muted shown-count', role: 'status' }, `${weapons.length} van ${WEAPONS.length} wapens`),
       ...list,
     ].filter(Boolean));
     root.querySelector('.list-card')?.restoreScroll();
+    restoreFocus();
     if (!resizeHooked) { // schaduw rechts opnieuw bepalen na draaien of venster aanpassen
       resizeHooked = true;
       window.addEventListener('resize', () => document.querySelector('.list-card')?.restoreScroll());
