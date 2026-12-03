@@ -514,3 +514,17 @@ tbody tr + tr > * { border-top: 1px solid var(--border); }
 .history-days li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-top: 1px solid var(--border); font-variant-numeric: tabular-nums; }
 /* Vergrendelde opdrachten blijven leesbaar; sloticoon en status blijven zichtbaar. */
 .camo.is-locked { opacity: 1; }
+
+/* WP7.4: lange tekst mag afbreken, ook bij vergroting; de klassechips en
+   lijst hebben alleen hun eigen horizontale scrollgebied. */
+.weapon-title, .class-head, .summary-top, .camo-group-head { flex-wrap: wrap; }
+.weapon-name, .weapon-next, .weapon-task, .camo label { min-width: 0; overflow-wrap: anywhere; }
+.camo label { min-height: var(--tap); }
+@media (max-width: 380px) {
+  .sort-lines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .weapon-head { grid-template-columns: 64px minmax(0, 1fr); column-gap: 8px; padding: 12px; }
+  .weapon-head .weapon-pic { width: 64px; height: 36px; }
+  .camo { gap: 6px; }
+  .weapon-body { padding-inline: 10px; }
+  .mastery-card .weapon-head { grid-template-columns: minmax(0, 1fr); }
+}

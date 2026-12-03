@@ -118,3 +118,65 @@ test('WP7.5/9: accountbrede mastery-drempel blokkeert ongeldige registratie', as
   await expect(first).not.toBeChecked();
   await expect(card.getByRole('progressbar', { name: "Voortgang mastery-camo's", exact: true })).toHaveAttribute('aria-valuenow', '0');
 });
+
+test('WP7.4: licht/donker contrast, toetsenbord en 200% tekstvergroting op 320 CSS-px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await setup(page);
+  await nav(page, "Camo's").click();
+  await page.getByRole('button', { name: 'Assault', exact: true }).click();
+  const card = han(page);
+  await expect(card.locator('.weapon-body')).toBeHidden();
+  await expect(card.locator('.weapon-body input')).toHaveCount(0);
+  await card.locator('.weapon-head').click();
+  await expect(card.locator('.weapon-body input')).toHaveCount(18);
+  for (const scheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme: scheme });
+    const data = await page.evaluate(() => {
+      const card = document.querySelector('#card-han-86');
+      const surface = getComputedStyle(card).backgroundColor;
+      const rgb = color => {
+        const m = color.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+        if (!m) throw Error('Unsupported computed color: ' + color);
+        return m.slice(1).map(Number);
+      };
+      const lum = c => rgb(c).map(n=>n/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4)
+        .reduce((a,n,i)=>a+n*[.2126,.7152,.0722][i],0);
+      const ratio = (a,b) => {const x=[lum(a),lum(b)].sort((a,b)=>a-b);return (x[1]+.05)/(x[0]+.05);};
+      const active = document.querySelector('.chip.is-active');
+      const label = card.querySelector('label[for="c-han-86-platinum"]');
+      const locked = label.closest('.camo');
+      return { title:ratio(getComputedStyle(card.querySelector('.weapon-name')).color,surface),
+        count:ratio(getComputedStyle(document.querySelector('.shown-count')).color,getComputedStyle(document.body).backgroundColor),
+        active:ratio(getComputedStyle(active).color,getComputedStyle(active).backgroundColor),
+        locked:ratio(getComputedStyle(label.querySelector('.camo-task')).color,surface),
+        lockedOpacity:getComputedStyle(locked).opacity };
+    });
+    console.log('WP7.4 CONTRAST '+scheme+' '+JSON.stringify(data));
+    for (const name of ['title','count','active','locked']) expect(data[name],name).toBeGreaterThanOrEqual(4.5);
+    expect(data.lockedOpacity).toBe('1');
+    const target = card.locator('label[for="c-han-86-mil1"]');
+    expect((await target.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    const cb = box(card,'mil1');
+    await page.getByLabel('Sorteren',{exact:true}).focus();
+    await page.keyboard.press('Tab');
+    await cb.focus();
+    await expect(cb).toBeFocused();
+    expect(await cb.evaluate(el=>el.matches(':focus-visible') && getComputedStyle(el).outlineStyle !== 'none')).toBe(true);
+    await page.evaluate(()=>document.documentElement.style.fontSize='200%');
+    await expect(target).toBeVisible();
+    await target.click();
+    await expect(cb).toBeChecked();
+    await expect(progress(card)).toHaveAttribute('aria-valuenow','1');
+    await target.click();
+    await expect(cb).not.toBeChecked();
+    await expect(progress(card)).toHaveAttribute('aria-valuenow','0');
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+    await page.evaluate(()=>document.documentElement.style.removeProperty('font-size'));
+  }
+  await card.locator('.weapon-head').click();
+  await expect(card.locator('.weapon-body')).toBeHidden();
+  await page.getByLabel('Sorteren',{exact:true}).selectOption('name');
+  await expect(card.locator('.weapon-body input')).toHaveCount(0);
+  await card.locator('.weapon-head').click();
+  await expect(card.locator('.weapon-body input')).toHaveCount(18);
+});

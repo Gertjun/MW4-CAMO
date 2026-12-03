@@ -46,10 +46,24 @@ jobs:
           node-version: 22
       - name: Testdependencies installeren
         run: npm install --no-audit --no-fund
+      - name: Onveranderlijke prestatiereferentie ophalen
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: fbab35daeadf8e36c0598dba38a0a60e8c232f2b
+          path: .perf-baseline
+          persist-credentials: false
       - name: Browserproeven
-        run: npm run test:e2e -- --reporter=list,html
+        run: npm run test:e2e -- --grep-invert 'WP7.11:' --reporter=list,html
         env:
           PLAYWRIGHT_HTML_OPEN: never
+      - name: Functioneel testbewijs bewaren
+        if: always()
+        run: if [ -d test-results ]; then mv test-results functional-test-results; fi
+      - name: Geïsoleerde prestatieproeven
+        run: npm run test:e2e -- --grep 'WP7.11:' --workers=1 --reporter=list,html
+        env:
+          PLAYWRIGHT_HTML_OPEN: never
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report-performance
       - name: Testbewijs
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -57,6 +71,8 @@ jobs:
           name: mw4-playwright-report
           path: |
             playwright-report/
+            playwright-report-performance/
+            functional-test-results/
             test-results/
           if-no-files-found: ignore
           retention-days: 7

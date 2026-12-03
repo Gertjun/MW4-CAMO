@@ -332,7 +332,7 @@ function camoRow(ctx, done, weapon, camo) {
 }
 
 /** Kaart die open- en dichtklapt (wapens en de mastery-camo's). */
-function foldCard(openId, cls, headParts, bodyParts) {
+function foldCard(openId, cls, headParts, buildBody) {
   const open = ui.open.has(openId);
   const bodyId = `w-${openId}`;
   const head = h('button', {
@@ -343,10 +343,12 @@ function foldCard(openId, cls, headParts, bodyParts) {
       const nowOpen = ui.open.has(openId);
       head.setAttribute('aria-expanded', String(nowOpen));
       card.classList.toggle('is-open', nowOpen);
-      card.querySelector('.weapon-body').hidden = !nowOpen;
+      const body = card.querySelector('.weapon-body');
+      if (nowOpen && !body.childElementCount) body.append(...buildBody());
+      body.hidden = !nowOpen;
     },
   }, ...headParts);
-  const body = h('div', { class: 'weapon-body', id: bodyId, hidden: !open }, ...bodyParts);
+  const body = h('div', { class: 'weapon-body', id: bodyId, hidden: !open }, ...(open ? buildBody() : []));
   return h('article', { class: `card weapon${open ? ' is-open' : ''} ${cls}`, id: `card-${openId}` }, head, body);
 }
 
@@ -374,7 +376,7 @@ function weaponCard(ctx, done, pinned, weapon) {
 
   const camos = ALL_CAMOS.get(weapon.id);
   const milLeft = camos.filter((c) => c.group === 'military' && !done.has(key(weapon.id, c.id)));
-  const bodyParts = [
+  const buildBody = () => [
     h('div', { class: 'weapon-actions' },
       h('button', {
         class: 'btn btn-ghost btn-small', type: 'button', 'aria-pressed': String(isPinned),
@@ -393,7 +395,7 @@ function weaponCard(ctx, done, pinned, weapon) {
     }),
   ];
 
-  return foldCard(weapon.id, complete ? 'is-complete' : '', headParts, bodyParts);
+  return foldCard(weapon.id, complete ? 'is-complete' : '', headParts, buildBody);
 }
 
 function masteryCard(ctx, done) {
@@ -411,7 +413,7 @@ function masteryCard(ctx, done) {
         ? `Vrij na Harmonic Break op ${LAUNCH_COUNT} wapens (nog ${missing.short})`
         : (next ? [nextSwatch(next), `Volgende: ${next.name}`] : 'Alles vrijgespeeld ✓')),
   ];
-  const bodyParts = MASTERY_MODES.map((m) => h('section', { class: 'camo-group' },
+  const buildBody = () => MASTERY_MODES.map((m) => h('section', { class: 'camo-group' },
     h('div', { class: 'camo-group-head' }, h('h3', {}, m.label)),
     h('ul', { class: 'camo-list' }, MASTERY_CAMOS.filter((c) => c.mode === m.id).map((c) => {
       const isDone = done.has(key(MASTERY_ID, c.id));
@@ -420,7 +422,7 @@ function masteryCard(ctx, done) {
         onChange: (cb) => onMasteryToggle(ctx, done, c, cb),
       });
     }))));
-  return foldCard(MASTERY_ID, `mastery-card${got === MASTERY_CAMOS.length ? ' is-complete' : ''}`, headParts, bodyParts);
+  return foldCard(MASTERY_ID, `mastery-card${got === MASTERY_CAMOS.length ? ' is-complete' : ''}`, headParts, buildBody);
 }
 
 // WP7.10: uitsluitend huidige aangevinkte camo's met een bewaarde datum.
@@ -976,7 +978,10 @@ export const app = {
     const card = (w) => weaponCard(ctx, done, pinned, w);
 
     let weapons = WEAPONS.filter((w) => ui.filter === 'all' || w.cls === ui.filter);
-    const cnt = (w) => weaponStats(done, w).count;
+    // Sortering/tellers hebben alleen het reguliere aantal nodig, niet de
+    // volgende opdracht of vrijspeeldrempels. Eenmalig per render berekenen.
+    const counts = new Map(weapons.map(w => [w.id, CAMOS.get(w.id).filter(c => done.has(key(w.id, c.id))).length]));
+    const cnt = (w) => counts.get(w.id);
     if (ui.sort === 'name') weapons = [...weapons].sort((a, b) => a.name.localeCompare(b.name, 'nl'));
     if (ui.sort === 'least') weapons = [...weapons].sort((a, b) => cnt(a) - cnt(b) || a.name.localeCompare(b.name, 'nl'));
     if (ui.sort === 'most') weapons = [...weapons].sort((a, b) => cnt(b) - cnt(a) || a.name.localeCompare(b.name, 'nl'));
