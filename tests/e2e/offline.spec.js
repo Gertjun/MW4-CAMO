@@ -34,7 +34,7 @@ test('WP7.8: echte cacheherstart met camodetails, loadout en lokale voortgang', 
   const nav = name => page.getByRole('navigation', { name: 'Schermen', exact: true }).getByRole('button', { name, exact: true });
   const card = page.locator('#card-han-86');
   try {
-    for (const name of ['index.html','manifest.webmanifest','sw.js','css','icons','js','img']) {
+    for (const name of ['index.html','manifest.webmanifest','core-manifest.json','pwa-core.lock.json','sw.js','css','icons','js','img']) {
       await cp(join(process.cwd(),name),join(dir,name),{recursive:true});
     }
     fixture = await fixtureServer(dir);
@@ -49,8 +49,11 @@ test('WP7.8: echte cacheherstart met camodetails, loadout en lokale voortgang', 
       }
     },{browserName});
     await page.goto(fixture.url);
-    await page.evaluate(async () => { await navigator.serviceWorker.ready; });
-    await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+    // A missing precache asset prevents installation; fail with a bounded assertion.
+    await expect.poll(() => page.evaluate(async () => {
+      const registration = await navigator.serviceWorker.getRegistration();
+      return Boolean(registration?.active && navigator.serviceWorker.controller);
+    }), { timeout: 20000, message: 'Serviceworker actief en pagina gecontroleerd na volledige precache' }).toBe(true);
     const cached = await page.evaluate(async () => Promise.all(['js/catalog.js','js/loadouts.js','img/weapons/han-86.webp'].map(async path => Boolean(await caches.match(new URL(path,location.href))))));
     expect(cached).toEqual([true,true,true]);
     const setup = page.locator('#form-setup-new');
