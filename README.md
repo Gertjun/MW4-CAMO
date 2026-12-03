@@ -29,7 +29,7 @@ Momentopname, wordt niet bijgewerkt: `docs/FASE-1-AANBEVELINGEN.md`.
 
 ## Stand
 
-Bijgewerkt: 29 november 2026 · gepubliceerd **1.35.0**, PWA-Core v1.4.0.
+Bijgewerkt: 3 december 2026 · gepubliceerd **1.35.0**, Core v1.4.0. Ontwikkelkandidaat 1.36.0/Core 1.6.0 in [PR #30](https://github.com/Gertjun/MW4-CAMO/pull/30). [CI #125](https://github.com/Gertjun/MW4-CAMO/actions/runs/47091274668) op 5d3840357cb5f4596d367cecb40da9ee59e77ad9: 76/76 Node, 10/10 functionele en 2/2 vergelijkende browserproeven groen; prestatiereview open. Core-adoptie met structurele validator en syncdetails, nieuw CI-bewijs vereist. Schema 4, catalogus en opslagidentiteit ongewijzigd. Praktijkgebruik na publicatie; zie [fase 7](docs/PWA-FASE-7.md).
 
 - Eenmalige automatische camo-audit W7 afgerond: 24 cataloguscorrecties, Mastery/Prestige-aanpassingen en 210 Warzone-alternatieven voor 35 wapens. Zie [auditrapport](docs/CAMO-AUDIT.md).
 - Tests en Pages-deployment groen op `30d6baa` ([Tests](https://github.com/Gertjun/MW4-CAMO/actions/runs/46299255365), [Pages](https://github.com/Gertjun/MW4-CAMO/actions/runs/46299255228)). Alle zes fysieke iPhone-praktijktests door gebruiker bevestigd; inhoudelijke bronconflicten staan in W8; geen claim van volledige in-game verificatie.

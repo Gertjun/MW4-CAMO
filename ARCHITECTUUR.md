@@ -3,7 +3,7 @@
 > **Dit bestand (opbouw):** hoe de app in elkaar zit: bestanden, aansluiting op PWA-Core, datamodel, service worker, conventies en stijl.
 > **Niet hier:** de stand van nu → [`README.md`](README.md); wat nog moet → [`ROADMAP.md`](ROADMAP.md); wat er per versie veranderde → [`CHANGELOG.md`](CHANGELOG.md); waarom → [`DECISIONS.md`](DECISIONS.md); werkafspraken → [`CLAUDE.md`](CLAUDE.md).
 
-Alleen HTML, CSS en JavaScript-modules: geen framework, geen build-stap, geen npm-packages of CDN-scripts in de app. De tests gebruiken alleen Node.js (`node --test`).
+Alleen HTML, CSS en JavaScript-modules: geen framework, geen build-stap, geen npm-packages of CDN-scripts in de app. De tests gebruiken Node.js (`node --test`) en Playwright.
 
 ## Bestanden
 
@@ -35,7 +35,7 @@ docs/                   Momentopnames, worden niet bijgewerkt
 
 ## Aansluiting op PWA-Core
 
-- De kern (`Gertjun/PWA-Core`) regelt kluis, versleuteling, synchronisatie, vergrendeling, Face ID/passkey, koppelen, navigatie en Instellingen. De app pint een vaste release in `pwa-core.lock.json` (nu v1.4.0).
+- De kern (`Gertjun/PWA-Core`) regelt kluis, versleuteling, synchronisatie, vergrendeling, Face ID/passkey, koppelen, navigatie en Instellingen. De app pint een vaste release in `pwa-core.lock.json` (ontwikkelkandidaat v1.6.0).
 - **Bestanden in `core-manifest.json` pas je hier niet aan** (`js/core/*` en `css/base.css`). Een fix daarin hoort in PWA-Core; daarna komt hij via een aparte distributie-PR naar deze app. `node tools/pin.mjs verify` controleert dat de bestanden exact gelijk zijn aan de pin.
 - De app levert één object `app` (in `js/app.js`) aan de schil (`js/core/shell.js`):
   - `screens`: de schermen Overzicht, Camo's en Loadouts (Instellingen voegt de kern zelf toe). De schil tekent de tabbalk onderin (iPhone) en de inklapbare zijbalk links (laptop).
@@ -152,3 +152,5 @@ De catalogus levert optioneel `wz` naast `mp` en `dmz` voor dezelfde wapencamo. 
 
 ### Geregistreerde behaalmomenten (WP7.10)
 Afgeleid van uitsluitend huidige actieve bekende progress-records met `done === true` en geldige `doneAt` (lokale kalenderdatum; toekomstige en onzekere datums apart). Geen extra opslag, geen cumulatieve historische reeks, geen terugrekenen uit mutatietijd. Automatisch mee aangevinkte camo’s tellen mee. Uitvinken verwijdert de registratie uit dit overzicht, niet het onderliggende record. Compact ingeklapt onderdeel van de bestaande totale voortgang.
+
+Appvalidator (EA-06) via APP.validatePayload, structureel en compatibel met oude voortgangsrecords. Mutatietijd uit voortgang/pins/loadouts/overzichtsvolgorde; één defensieve snapshot per render. Catalogus, vrijspeelregels en doneAt-contract ongewijzigd.

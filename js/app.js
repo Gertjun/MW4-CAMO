@@ -21,6 +21,7 @@ import {
 } from './catalog.js';
 import { renderLoadouts, closeOnLock } from './loadouts.js';
 import { APP } from './config.js';
+import { getMutationTimestamp } from './payload-validation.js';
 
 // 1 = alleen camo-voortgang; 2 = ook loadouts; 3 = ook vastgepinde wapens,
 // prestige- en mastery-camo's.
@@ -889,6 +890,7 @@ export const app = {
   screens: VIEWS,
 
   schemaVersion: SCHEMA,
+  getMutationTimestamp,
 
   initialData() {
     return { schema: SCHEMA, progress: [], loadouts: [], pins: [], overviewOrder: null };
@@ -940,15 +942,17 @@ export const app = {
       root.replaceChildren(...renderLoadouts(ctx));
       return;
     }
-    const done = progressIndex(ctx.data);
+    // Eén defensieve snapshot voor de actuele voortgangsweergave.
+    const data = ctx.data;
+    const done = progressIndex(data);
     if (ui.view === 'overview') {
-      const pinned = pinnedSet(ctx.data);
+      const pinned = pinnedSet(data);
       if (ui.ovEdit) {
         root.replaceChildren(orderEditor(ctx, rerender));
         return;
       }
       // Volgorde voor de telefoon: elk blok krijgt zijn plek via --ov-order.
-      const order = ovOrder(ctx.data);
+      const order = ovOrder(data);
       const place = (id, el) => {
         if (!el) return null;
         el.classList.add('ov-movable');
@@ -956,7 +960,7 @@ export const app = {
         return el;
       };
       root.replaceChildren(...[
-        place('summary', summary(done, ctx.data.progress)),
+        place('summary', summary(done, data.progress)),
         // Op de laptop: mastery direct onder de totalen, daaronder drie kolommen
         // (Per klasse | Bijna klaar | Wat houdt je tegen + Vastgepind).
         // Op de telefoon zet de CSS alles in de oude volgorde onder elkaar.
@@ -974,7 +978,7 @@ export const app = {
       restoreFocus();
       return;
     }
-    const pinned = pinnedSet(ctx.data);
+    const pinned = pinnedSet(data);
     const card = (w) => weaponCard(ctx, done, pinned, w);
 
     let weapons = WEAPONS.filter((w) => ui.filter === 'all' || w.cls === ui.filter);
