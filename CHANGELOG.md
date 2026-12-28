@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.36.1 – releasekandidaat (niet gepubliceerd)
+## 1.36.1 – 2026-12-28
 
 - **Gegevensverlies hersteld bij het wijzigen van je wachtwoord.** Wijzigde je je wachtwoord terwijl een vinkje of loadout nog werd opgeslagen, of nadat opslaan was mislukt, dan kon die laatste wijziging na een herstart weg zijn, vooral zonder internet. De app bewaart nu altijd de nieuwste gegevens.
 - Vergrendel je de app of zet je een back-up terug terwijl het wachtwoord wordt gewijzigd, dan stopt die wijziging met een melding.

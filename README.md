@@ -29,9 +29,10 @@ Momentopname, wordt niet bijgewerkt: `docs/FASE-1-AANBEVELINGEN.md`.
 
 ## Stand
 
-Bijgewerkt: 28 december 2026 · gepubliceerd 1.36.0/Core 1.6.0; releasekandidaat 1.36.1/Core 1.6.1, niet gemerged of gepubliceerd. De kandidaat herstelt gegevensverlies bij een wachtwoordwijziging tijdens het opslaan. Tot die versie op al je apparaten staat: wijzig je wachtwoord alleen met internet en laat de app open tot de synchronisatie is geslaagd.
+Bijgewerkt: 28 december 2026 · gepubliceerd 1.36.1/Core 1.6.1 ([PR #33](https://github.com/Gertjun/MW4-CAMO/pull/33), merge `e84c4e6`). Deze versie herstelt gegevensverlies bij een wachtwoordwijziging tijdens het opslaan. Wijzig je wachtwoord pas als al je apparaten op 1.36.1 staan.
 
-- Lokaal getest op 1.36.1: 83/83 Node, pin en precache, 7/7 functionele Chromium-proeven, echte update van 1.36.0 met offline herstart, en in Chromium met nagebootste GitHub: twee apparaten, gelijktijdige wijziging en twee tabbladen. WebKit loopt via de CI van de pull request. Niet getest: echte iPhone, iPad en Windows, Face ID/passkey.
+- Getest: [CI #140](https://github.com/Gertjun/MW4-CAMO/actions/runs/52369135914) op de kandidaat en [de tests op main](https://github.com/Gertjun/MW4-CAMO/actions/runs/52390183303) groen (Node, pin, precache, Chromium en WebKit). Lokaal in Chromium: echte update van 1.36.0 met offline herstart, twee apparaten met nagebootste GitHub en twee tabbladen. De live site leverde 1.36.1 en de juiste Core-bestanden.
+- Praktijkcontrole: Geert meldde op 28 december 2026 na de publicatie "Het werkt", zonder apparaten of losse stappen te noemen. Bewijs per apparaat, voor Face ID/passkey en voor de wachtwoordwijziging zelf is er dus niet.
 - Bewijs voor 1.36.0 en eerder: [fasebewijs](docs/PWA-FASE-7.md). D1 met de gedocumenteerde beperkingen blijft van kracht.
 - Eenmalige automatische camo-audit W7 afgerond: 24 cataloguscorrecties, Mastery/Prestige-aanpassingen en 210 Warzone-alternatieven voor 35 wapens. Zie [auditrapport](docs/CAMO-AUDIT.md).
 - Tests en Pages-deployment groen op `30d6baa` ([Tests](https://github.com/Gertjun/MW4-CAMO/actions/runs/46299255365), [Pages](https://github.com/Gertjun/MW4-CAMO/actions/runs/46299255228)). Alle zes fysieke iPhone-praktijktests door gebruiker bevestigd; inhoudelijke bronconflicten staan in W8; geen claim van volledige in-game verificatie.
