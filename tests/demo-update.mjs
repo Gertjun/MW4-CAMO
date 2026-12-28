@@ -7,6 +7,14 @@ import { extname, resolve } from 'node:path';
 import { chromium } from '@playwright/test';
 assert.ok(process.argv[2], 'Vaste baseline-checkout vereist');
 const candidate = process.cwd(), baseline = resolve(process.argv[2]);
+const versions = async dir => {
+  const config = await readFile(resolve(dir,'js/config.js'),'utf8');
+  const app = config.match(/^\s*version: '([^']+)'/m)?.[1];
+  assert.ok(app,'Geen appversie gevonden in '+dir);
+  return { app, core: JSON.parse(await readFile(resolve(dir,'pwa-core.lock.json'),'utf8')).version };
+};
+const from = await versions(baseline), to = await versions(candidate);
+assert.notEqual(from.app,to.app,'Baseline en kandidaat hebben dezelfde appversie');
 const mime = { '.js':'text/javascript', '.html':'text/html', '.css':'text/css',
   '.json':'application/json', '.webmanifest':'application/manifest+json', '.png':'image/png', '.svg':'image/svg+xml', '.webp':'image/webp', '.ico':'image/x-icon' };
 let root = baseline;
@@ -38,7 +46,7 @@ try {
   await page.addInitScript(()=>localStorage.setItem('mw4-camo:bio-offer-dismissed','1'));
   page.on('pageerror',e=>errors.push(e.message));
   page.setDefaultTimeout(15000);
-  const oldCache='shell:/mw4/:1.35.0', newCache='shell:/mw4/:1.36.0', sibling='shell:/sibling/:9.9.9';
+  const oldCache='shell:/mw4/:'+from.app, newCache='shell:/mw4/:'+to.app, sibling='shell:/sibling/:9.9.9';
   const password='Synthetic upgrade password 42';
   const version=()=>page.locator('[data-app-version]').first().textContent();
   const awaitVersion=expected=>page.waitForFunction(v=>document.querySelector('[data-app-version]')?.textContent==='v'+v,expected);
@@ -50,7 +58,7 @@ try {
     return Boolean(reg?.active?.state==='activated' && navigator.serviceWorker.controller && !reg.installing && !reg.waiting);
   },null,{timeout:30000});
   await page.goto(scope);
-  await awaitVersion('1.35.0');
+  await awaitVersion(from.app);
   await page.locator('#form-setup-new').waitFor();
   assert.equal(await page.locator('#update-banner').isVisible(),false);
   const setup=page.locator('#form-setup-new');
@@ -72,9 +80,8 @@ try {
   await page.getByRole('button',{name:'+ Nieuwe loadout',exact:true}).click();
   const editor=page.getByRole('dialog',{name:'Nieuwe loadout',exact:true});
   await editor.getByLabel('Naam',{exact:true}).fill('Synthetische upgrade loadout');
-  // De 1.35.0-editor gebruikt een fieldset-legenda 'Primair wapen'
-  // en een select met label 'Wapen', niet de kandidaat-comboboxnaam.
-  const primary=editor.getByRole('group',{name:'Primair wapen',exact:true}).getByRole('combobox',{name:'Wapen',exact:true});
+  // Tot en met 1.35.0 heet de select 'Wapen', daarna 'Primair wapen'.
+  const primary=editor.getByRole('group',{name:'Primair wapen',exact:true}).getByRole('combobox',{name:/^(Primair wapen|Wapen)$/});
   await primary.waitFor({state:'visible'});
   await primary.selectOption('han-86');
   assert.equal(await primary.inputValue(),'han-86');
@@ -104,9 +111,9 @@ try {
   });
   await page.waitForFunction(async()=>Boolean((await navigator.serviceWorker.getRegistration())?.waiting),null,{timeout:30000});
   await page.locator('#update-btn').waitFor({state:'visible'});
-  assert.equal(await version(),'v1.35.0');
+  assert.equal(await version(),'v'+from.app);
   await page.locator('#update-btn').click();
-  await awaitVersion('1.36.0');
+  await awaitVersion(to.app);
   await page.locator('#form-unlock').waitFor();
   await page.waitForFunction(async({oldCache,newCache,sibling})=>{
     const keys=await caches.keys();
@@ -119,7 +126,7 @@ try {
     navigator.serviceWorker.addEventListener('message',onMessage);
     navigator.serviceWorker.controller.postMessage({type:'GET_VERSION'});
   }));
-  assert.equal(workerVersion,'1.36.0');
+  assert.equal(workerVersion,to.app);
   const unlock=async()=>{
     await page.locator('#form-unlock [name=password]').fill(password);
     await page.locator('#form-unlock [type=submit]').click();
@@ -128,7 +135,7 @@ try {
   await unlock();assert.deepEqual(await snapshot(),before);
   await page.locator('#btn-lock').click();await page.locator('#form-unlock').waitFor();
   await context.setOffline(true);
-  await page.reload({waitUntil:'load'});await awaitVersion('1.36.0');await unlock();
+  await page.reload({waitUntil:'load'});await awaitVersion(to.app);await unlock();
   assert.deepEqual(await snapshot(),before);
   await openCamos();
   assert.equal(await card.locator('#c-han-86-mil1').isChecked(),true);
@@ -142,7 +149,7 @@ try {
   await nav('Loadouts').click();
   await page.getByText('Synthetische oude notitie',{exact:true}).waitFor();
   assert.deepEqual(errors,[]);
-  console.log('PASS WP9.4 MW4: 1.35.0/Core1.4.0 → 1.36.0/Core1.6.0, updatebanner, echte worker/cache, bestaande kluis, sibling-cache en offline mutatie/herstart');
+  console.log('PASS WP9.4 MW4: '+from.app+'/Core'+from.core+' → '+to.app+'/Core'+to.core+', updatebanner, echte worker/cache, bestaande kluis, sibling-cache en offline mutatie/herstart');
 } finally {
   await context?.close();
   await browser?.close();

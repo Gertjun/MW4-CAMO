@@ -35,7 +35,7 @@ docs/                   Momentopnames, worden niet bijgewerkt
 
 ## Aansluiting op PWA-Core
 
-- De kern (`Gertjun/PWA-Core`) regelt kluis, versleuteling, synchronisatie, vergrendeling, Face ID/passkey, koppelen, navigatie en Instellingen. De app pint een vaste release in `pwa-core.lock.json` (ontwikkelkandidaat v1.6.0).
+- De kern (`Gertjun/PWA-Core`) regelt kluis, versleuteling, synchronisatie, vergrendeling, Face ID/passkey, koppelen, navigatie en Instellingen. De app pint een vaste release in `pwa-core.lock.json` (v1.6.1, onderhoudslijn 1.6).
 - **Bestanden in `core-manifest.json` pas je hier niet aan** (`js/core/*` en `css/base.css`). Een fix daarin hoort in PWA-Core; daarna komt hij via een aparte distributie-PR naar deze app. `node tools/pin.mjs verify` controleert dat de bestanden exact gelijk zijn aan de pin.
 - De app levert één object `app` (in `js/app.js`) aan de schil (`js/core/shell.js`):
   - `screens`: de schermen Overzicht, Camo's en Loadouts (Instellingen voegt de kern zelf toe). De schil tekent de tabbalk onderin (iPhone) en de inklapbare zijbalk links (laptop).

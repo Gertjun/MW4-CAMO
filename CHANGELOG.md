@@ -1,6 +1,13 @@
 # Changelog
 
-## 1.36.0 – ontwikkelkandidaat (niet gepubliceerd)
+## 1.36.1 – releasekandidaat (niet gepubliceerd)
+
+- **Gegevensverlies hersteld bij het wijzigen van je wachtwoord.** Wijzigde je je wachtwoord terwijl een vinkje of loadout nog werd opgeslagen, of nadat opslaan was mislukt, dan kon die laatste wijziging na een herstart weg zijn, vooral zonder internet. De app bewaart nu altijd de nieuwste gegevens.
+- Vergrendel je de app of zet je een back-up terug terwijl het wachtwoord wordt gewijzigd, dan stopt die wijziging met een melding.
+- PWA-Core [v1.6.1](https://github.com/Gertjun/PWA-Core/releases/tag/v1.6.1), een onderhoudsuitgave met alleen deze reparatie. Schema 4, catalogus, opslag en synchronisatie-instellingen ongewijzigd.
+- Regressietest toegevoegd; de upgradeproef leest de versienummers nu uit beide versies.
+
+## 1.36.0 – 2026-12-03
 
 - Core 1.6.0; schema 4 en catalogus behouden. Uitgestelde detailopbouw, app-payloadvalidator, thema/privacy/grafiek- en syncdetails. D1 prestatiebeoordeling geaccepteerd.
 - [CI #131](https://github.com/Gertjun/MW4-CAMO/actions/runs/47181490832) op 381505901358665952200998a28b41511cf9dc40: 82 Node, 12 functioneel, 2 vergelijkend, echte upgrade en offline gegevensbehoud groen. Geen fysieke acceptatie of publicatie.

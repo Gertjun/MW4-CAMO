@@ -197,3 +197,35 @@ test('bestaande Core 1.0.0-kluis opent legacy-envelope zonder sleutel- of dataco
   assert.deepEqual(persistedKey, dataKeyBytes);
   assert.equal(vault.getEnvelope().version, 1);
 });
+
+// Core 1.6.1: een wachtwoordwijziging mag een lopende opslag nooit met oude gegevens overschrijven.
+test('wachtwoord wijzigen tijdens een lopende opslag bewaart de nieuwste voortgang', async (t) => {
+  await vault.reset();
+  const initial = phase2InitialData();
+  await vault.create(phase2Password, initial);
+  await vault.flush();
+  const nextPassword = 'een derde sterke wachtzin van twaalf tekens';
+  const newer = { ...initial, progress: [...initial.progress, { id: 'm4:platinum', done: true, updatedAt: 300 }] };
+
+  // Houd de versleuteling van de opslag vast totdat de wachtwoordwijziging is verwerkt.
+  const encrypt = webcrypto.subtle.encrypt;
+  let release;
+  const gate = new Promise((resolve) => { release = resolve; });
+  webcrypto.subtle.encrypt = async function (...args) {
+    const result = await encrypt.apply(webcrypto.subtle, args);
+    await gate;
+    return result;
+  };
+  t.after(() => { webcrypto.subtle.encrypt = encrypt; });
+  const saving = vault.setData(newer);
+  const changing = vault.changePassword(phase2Password, nextPassword);
+  while (!vault.getSyncMeta().keyDirty) await new Promise((resolve) => setTimeout(resolve, 1));
+  release();
+  await Promise.all([saving, changing]);
+  await vault.flush();
+
+  vault.lock();
+  await assert.rejects(vault.unlockWithPassword(phase2Password), { name: 'WrongPasswordError' });
+  await vault.unlockWithPassword(nextPassword);
+  assert.deepEqual(vault.getData(), newer);
+});
